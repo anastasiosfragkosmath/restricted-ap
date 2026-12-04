@@ -18,9 +18,9 @@ on `propext`, `Classical.choice` and `Quot.sound`.
 
 | Source | Errata | Deviations |
 |---|---|---|
-| *Quantitative bounds for restricted $k$-term progressions* | 0 | 12 |
+| *Quantitative bounds for restricted $`k`$-term progressions* | 0 | 12 |
 
-## Quantitative bounds for restricted $k$-term progressions
+## Quantitative bounds for restricted $`k`$-term progressions
 
 ### Errata
 
@@ -39,7 +39,7 @@ None.
 | 7 | Section 7.1 | proof supplement | `restricted_four_ap_bound_polynomial` |
 | 8 | Corollary 3.5; Proposition 5.1, Steps 2-3 | proof supplement | none (internal) |
 | 9 | Propositions 6.1-6.6 | proof supplement | none (internal) |
-| 10 | Section 1, definition of $r_{p,k}(n)$; Propositions 6.3, 6.5, 6.6 | proof supplement | none (internal) |
+| 10 | Section 1, definition of $`r_{p,k}(n)`$; Propositions 6.3, 6.5, 6.6 | proof supplement | none (internal) |
 | 11 | eq. (parameters); Lemmas 2.2, 2.3, 2.6 | proof supplement | none (internal) |
 | 12 | Proposition 8.2 | interpretation | `small_alphabet_obstruction` |
 

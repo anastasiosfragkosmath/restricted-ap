@@ -1,36 +1,84 @@
-# Lean verification for *Quantitative bounds for restricted $k$-term progressions*
+# Lean verification for *Quantitative bounds for restricted $`k`$-term progressions*
 
 A Lean 4 + Mathlib formalization of the main results of Alex Burgin, Anastasios Fragkos, David
-Kruzel, Michael Lacey and Amelia Stokolosa, *Quantitative bounds for restricted $k$-term
+Kruzel, Michael Lacey and Amelia Stokolosa, *Quantitative bounds for restricted $`k`$-term
 progressions* ([`sources/restricted_kap_bounds.tex`](sources/restricted_kap_bounds.tex)).
 
 ## Main results
 
-Let $p$ be prime and $3 \le k \le p$. A restricted $k$-term progression in $\mathbb{F}_p^n$ is a
-progression $x, x+d, \ldots, x+(k-1)d$ whose direction $d \neq 0$ has every coordinate in
-$\lbrace 0, 1, \ldots, k-1 \rbrace$, and $r_{p,k}(n)$ is the largest density of a subset of $\mathbb{F}_p^n$
-containing no such progression. The following results have been formally verified in Lean:
+Let $`p`$ be a prime and $`3 \le k \le p`$. A *restricted $`k`$-term progression* in
+$`\mathbb{F}_p^n`$ is a progression
 
-- Theorem 1.1: for every prime $p \ge 3$ there is a constant $C_p$ with
-  $r_{p,3}(n) \le C_p (\log n)^{-1/17}$ for all $n \ge 2$;
-- Theorem 1.2: for $4 \le k \le p$, if the quasipolynomial $U^{k-1}$ inverse theorem holds with
-  exponent $A \ge 1$, there are $C, c \gt 0$ with
-  $r_{p,k}(n) \le C \exp[-c (\log\log\log n)^{1/A}]$ for all sufficiently large $n$;
-- the $k = 4$ row of the paper's results table: if a polynomial $U^3$ inverse theorem holds with
-  exponent $B$, then $r_{p,4}(n) \le C (\log\log n)^{-1/(31+4B)}$ for all sufficiently large $n$;
-- the fixed-height row of the table: for $4 \le k \le p$, if a $U^{k-1}$ inverse theorem with a tower of height $h$
-  holds, then $r_{p,k}(n) \le C (\log^{(h+2)} n)^{-c}$ with $c \gt 0$, for all sufficiently large $n$;
-- Theorem 3.1, the local cube inequality: the $2^{k-1}$-th power of the restricted progression
-  average is bounded by the average of the $2^{k-1}$-th powers of the $U^{k-1}$ norms of one input
-  on random coordinate faces of retention $\theta_{p,k}$;
-- Theorem 4.5, the simultaneous polynomial-constant partition of $\mathbb{F}_p^n$ into affine
-  combinatorial subspaces of dimension at least $c_{p,R,d}\, n^{1/d!}$, with the paper's explicit
-  constants $c_{p,R,d} \gt 1/(8(pR)^2)$ and thresholds $N_{p,R,d}$;
-- Proposition 8.2: for a nonempty step alphabet with fewer than $k$ elements no analogue of the
-  local cube inequality holds.
+```math
+x,\ x+d,\ \ldots,\ x+(k-1)d \qquad \text{with } d \in \lbrace 0, 1, \ldots, k-1 \rbrace^n \setminus \lbrace 0 \rbrace,
+```
+
+and $`r_{p,k}(n)`$ is the largest density of a subset of $`\mathbb{F}_p^n`$ containing no such
+progression. The following results have been formally verified in Lean.
+
+**Theorem 1.1.** For every prime $`p \ge 3`$ there is a constant $`C_p`$ such that
+
+```math
+r_{p,3}(n) \le C_p\,(\log n)^{-1/17} \qquad \text{for all } n \ge 2.
+```
+
+**Theorem 1.2.** Let $`4 \le k \le p`$. If the quasipolynomial $`U^{k-1}`$ inverse theorem holds
+with exponent $`A \ge 1`$, there are constants $`C, c \gt 0`$ such that, for all sufficiently
+large $`n`$,
+
+```math
+r_{p,k}(n) \le C \exp\bigl[-c\,(\log\log\log n)^{1/A}\bigr].
+```
+
+**The $`k = 4`$ row of the paper's results table** (Remark 7.2). If a polynomial $`U^3`$ inverse
+theorem holds with exponent $`B`$, there is a constant $`C`$ such that, for all sufficiently
+large $`n`$,
+
+```math
+r_{p,4}(n) \le C\,(\log\log n)^{-1/(31+4B)}.
+```
+
+**The fixed-height row of the table** (Remark 7.2). Let $`4 \le k \le p`$. If a $`U^{k-1}`$
+inverse theorem with a tower of height $`h`$ holds, there are constants $`C`$ and $`c \gt 0`$
+such that, for all sufficiently large $`n`$,
+
+```math
+r_{p,k}(n) \le C\,\bigl(\log^{(h+2)} n\bigr)^{-c},
+```
+
+where $`\log^{(m)}`$ is the $`m`$-fold iterated logarithm.
+
+**Theorem 3.1** (the local cube inequality). Let $`s = k-1`$. For all
+$`f_0, \ldots, f_s : \mathbb{F}_p^n \to \mathbb{C}`$ bounded by $`1`$ and every index
+$`i \in \lbrace 0, \ldots, s \rbrace`$,
+
+```math
+\bigl|\Lambda_{k,n}(f_0, \ldots, f_s)\bigr|^{2^s}
+  \le \mathbb{E}_{S \sim \mathrm{Bern}(\theta_{p,k})}\,
+      \mathbb{E}_{z \in \mathbb{F}_p^{\bar S}}\,
+      \bigl\|(f_i)_{S,z}\bigr\|_{U^s(\mathbb{F}_p^S)}^{2^s},
+```
+
+where $`\Lambda_{k,n}`$ is the restricted progression average, the random set $`S`$ contains each
+coordinate independently with probability $`\theta_{p,k}`$, and $`(f_i)_{S,z}`$ is the
+restriction of $`f_i`$ to the coordinate face with free coordinates $`S`$ and the remaining
+coordinates fixed to $`z`$.
+
+**Theorem 4.5** (the simultaneous polynomial-constant partition). Let $`R, d \ge 1`$, and let
+$`c_{p,R,d}`$ and $`N_{p,R,d}`$ be the paper's explicit constants and thresholds. For every
+$`n \ge N_{p,R,d}`$, any $`R`$ polynomials over $`\mathbb{F}_p`$ in $`n`$ variables of degree at
+most $`d`$ are all constant on each part of one partition of $`\mathbb{F}_p^n`$ into affine
+combinatorial subspaces of dimension at least $`c_{p,R,d}\, n^{1/d!}`$, and
+
+```math
+c_{p,R,d} \gt \frac{1}{8(pR)^2}.
+```
+
+**Proposition 8.2.** For a nonempty step alphabet with fewer than $`k`$ elements, no analogue of
+the local cube inequality holds.
 
 Theorem 1.1 uses no external input: its inverse theorem, the elementary Fourier inverse for the
-$U^2$ norm, is proved here. Theorem 1.2 and the two table rows depend on inverse theorems proved
+$`U^2`$ norm, is proved here. Theorem 1.2 and the two table rows depend on inverse theorems proved
 in other papers (Milićević; Gowers–Green–Manners–Tao; Gowers–Milićević). As in the paper, these
 enter only through their conclusions: each is an explicit hypothesis `hinv` of the corresponding
 Lean theorem. None is proved here, and none is assumed as an axiom.
@@ -56,7 +104,7 @@ The review-facing statements, with the definitions they use, are in
 
 - `RestrictedAP.restricted_three_ap_bound` (Theorem 1.1, `thm:main-k3`)
 - `RestrictedAP.restricted_kap_bound_quasipoly` (Theorem 1.2, `thm:main-general`)
-- `RestrictedAP.restricted_four_ap_bound_polynomial` (results table, $k = 4$ row; Remark 7.2)
+- `RestrictedAP.restricted_four_ap_bound_polynomial` (results table, $`k = 4`$ row; Remark 7.2)
 - `RestrictedAP.restricted_kap_bound_tower` (results table, fixed-height row; Remark 7.2)
 - `RestrictedAP.local_cube_inequality` (Theorem 3.1, `thm:general-local-cube`)
 - `RestrictedAP.polynomial_constant_partition` (Theorem 4.5, `thm:partition`)
@@ -85,7 +133,7 @@ in [`RestrictedAP/Frozen/`](RestrictedAP/Frozen), one declaration per file, in t
 author approved before any proof used them.
 
 The development also proves the paper's supporting results: the Fourier toolbox and the elementary
-$U^2$ inverse theorem (`RestrictedAP.hasInverseBound_two`), Cauchy–Schwarz for cubes
+$`U^2`$ inverse theorem (`RestrictedAP.hasInverseBound_two`), Cauchy–Schwarz for cubes
 (`RestrictedAP.box_cs`), the binomial mixture and Chernoff bounds, Lemmas 3.2–3.3 and 4.2–4.4, the
 density-increment transfer of Proposition 5.1 (`RestrictedAP.density_increment_of_localCube_free`)
 and the iteration and conversion arguments of Propositions 6.1–6.6. The
@@ -141,7 +189,7 @@ statements and proofs differ from the paper: 0 errata and 12 deviations. The mai
 - the external inverse theorems of Theorem 1.2 and the two table rows are explicit hypotheses;
 - several steps the paper uses without proof are proved here, for example the transport of the
   inverse and partition hypotheses to coordinate faces, the uniformity of the thresholds in
-  Propositions 6.1–6.2 in the density, and the positivity and attainment of $r_{p,k}(n)$.
+  Propositions 6.1–6.2 in the density, and the positivity and attainment of $`r_{p,k}(n)`$.
 
 ## Navigation
 

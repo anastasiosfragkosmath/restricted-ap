@@ -1,7 +1,7 @@
 # Semantic correspondence with the article
 
 This file records how the Lean statements correspond to the results of *Quantitative bounds for
-restricted $k$-term progressions* ([`sources/restricted_kap_bounds.tex`](sources/restricted_kap_bounds.tex);
+restricted $`k`$-term progressions* ([`sources/restricted_kap_bounds.tex`](sources/restricted_kap_bounds.tex);
 line numbers below refer to that file). Every statement and definition listed here is in
 [`RestrictedAP/Frozen/`](RestrictedAP/Frozen) in the exact form the author approved before any proof
 used it, and is restated verbatim in [`Challenge.lean`](Challenge.lean) and
