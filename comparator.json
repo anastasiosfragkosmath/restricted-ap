@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RestrictedAP.restricted_three_ap_bound",
+    "RestrictedAP.restricted_kap_bound_quasipoly",
+    "RestrictedAP.restricted_four_ap_bound_polynomial",
+    "RestrictedAP.restricted_kap_bound_tower",
+    "RestrictedAP.local_cube_inequality",
+    "RestrictedAP.polynomial_constant_partition",
+    "RestrictedAP.small_alphabet_obstruction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

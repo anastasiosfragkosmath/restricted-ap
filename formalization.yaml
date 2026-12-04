@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Quantitative Bounds for Restricted k-Term Progressions"
+  description: >-
+    Lean 4 formalization of the main results of "Quantitative bounds for restricted k-term
+    progressions". Let r_{p,k}(n) be the largest density of a subset of F_p^n (p prime,
+    3 <= k <= p) containing no progression x, x+d, ..., x+(k-1)d whose direction d is a nonzero
+    vector with every coordinate in {0, 1, ..., k-1}. The formalized results are the bound
+    r_{p,3}(n) <= C_p (log n)^{-1/17}; the bound r_{p,k}(n) <= C exp[-c (log log log n)^{1/A}] for
+    4 <= k <= p, conditional on a quasipolynomial U^{k-1} inverse theorem with exponent A; the
+    k = 4 bound C (log log n)^{-1/(31+4B)} and the fixed-height tower bound, conditional on the
+    corresponding inverse theorems; the local cube inequality; the simultaneous polynomial-constant
+    partition into affine combinatorial subspaces with the paper's explicit constants; and the
+    obstruction for step alphabets with fewer than k elements. The external inverse theorems enter
+    only as explicit hypotheses of the conditional statements.
+  authors:
+    - "Anastasios Fragkos"
+  responsible_maintainers:
+    - "Anastasios Fragkos"
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Quantitative bounds for restricted k-term progressions"
+    authors:
+      - "Alex Burgin"
+      - "Anastasios Fragkos"
+      - "David Kruzel"
+      - "Michael Lacey"
+      - "Amelia Stokolosa"
+    type: "paper"
+    location: "Theorems 1.1, 1.2, 3.1 and 4.5, Remark 7.2 and Proposition 8.2"
+    relationship: "formalizes"
+    note: >-
+      The manuscript (December 3, 2026), included as sources/restricted_kap_bounds.tex
+      (SHA-256 567eda51ec60a06aa6e36e464204bfa9df055414f91417ebc43dc4e644300810).
+      Line numbers in the Lean files, semantic-audit.md and docs/ERRATA-AND-DEVIATIONS.md refer to
+      this file.
+    author_endorsement: "participated"
+  - title: "A quasipolynomial inverse theorem for the U^k(F_p^n) norm in the high characteristic"
+    authors:
+      - "Luka Milićević"
+    id: "https://arxiv.org/abs/2609.33733v2"
+    type: "paper"
+    location: "Theorem 2"
+    relationship: "background"
+    note: >-
+      Used by Theorem 1.2 only through its conclusion, which is the explicit hypothesis hinv of
+      RestrictedAP.restricted_kap_bound_quasipoly; not formalized here.
+    author_endorsement: "not-contacted"
+  - title: "Marton's conjecture in abelian groups with bounded torsion"
+    authors:
+      - "W. T. Gowers"
+      - "Ben Green"
+      - "Freddie Manners"
+      - "Terence Tao"
+    id: "https://arxiv.org/abs/2404.02244v2"
+    type: "paper"
+    location: "Corollary 1.2"
+    relationship: "background"
+    note: >-
+      Used by the k = 4 row only through its conclusion, which is the explicit hypothesis hinv of
+      RestrictedAP.restricted_four_ap_bound_polynomial; not formalized here.
+    author_endorsement: "not-contacted"
+  - title: "An inverse theorem for Freiman multi-homomorphisms"
+    authors:
+      - "W. T. Gowers"
+      - "Luka Milićević"
+    id: "https://arxiv.org/abs/2002.11667v4"
+    type: "paper"
+    location: "Theorem 8"
+    relationship: "background"
+    note: >-
+      Used by the fixed-height row only through its conclusion, which is the explicit hypothesis
+      hinv of RestrictedAP.restricted_kap_bound_tower; not formalized here.
+    author_endorsement: "not-contacted"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B30", "11B25", "05D10"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-sonnet-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A coordinating agent (Claude Opus) assigned bounded proof tasks to other agents (Claude
+        Opus and Claude Sonnet) and had every frozen statement, proof assembly and
+        dependency-graph slice checked by an independent reviewing agent. Exact Lean statements of
+        the main results and of the definitions they use were approved by the author and frozen
+        before any proof work; proofs could only fill in their bodies. The workflow follows the
+        agent skills of LeanAutoformalizationSkills by Scott Armstrong
+        (https://github.com/scottnarmstrong/LeanAutoformalizationSkills, CC BY 4.0, revision
+        1837b95).
+      cost:
+        hardware: "a MacBook Pro (24 GB)"
+    - method: "manual"
+      framework: "Lean 4"
+      tool_setup: >-
+        The author chose the scope, approved every frozen Lean statement and definition in its
+        exact form before any proof used it, decided that the external inverse theorems enter only
+        as hypotheses, decided the questions of interpretation, and maintains the repository.
+  notes: >-
+    Agent-written proofs count only after Lean checking, an independent audit of their proof
+    assembly and a kernel replay. Challenge.lean contains seven statement-only placeholders (one
+    per compared theorem); Solution.lean and the library contain none, and no custom axiom.
+
+status:
+  scope: >-
+    Comparator is configured for the seven main results, stated in Challenge.lean with the
+    definitions they use (Mathlib imports only) and proved in Solution.lean, which states them
+    under the same names with the same statements. The seven sorry placeholders of Challenge.lean
+    are the Comparator holes; no other Lean file of the repository contains sorry or a custom axiom
+    outside comments. Three of the seven results are conditional on external inverse theorems,
+    which are explicit hypotheses. See verification-report.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RestrictedAP.restricted_three_ap_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.restricted_kap_bound_quasipoly"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.restricted_four_ap_bound_polynomial"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.restricted_kap_bound_tower"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.local_cube_inequality"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.polynomial_constant_partition"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.small_alphabet_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Independent AI reviewers (agents that did not write the reviewed material) checked the Lean
+    statements against the paper before approval, the source dependency graph of the paper, the
+    proof assembly of each of the seven main results (statement equal to the approved text, no
+    hypothesis smuggled into the proof, standard axioms only) and this release. No human referee
+    has reviewed the Lean development. Comparator verification and registry/editorial review
+    remain external.
+
+alignment:
+  namespace: "RestrictedAP"
+  statements:
+    - source: "Theorem 1.1 (thm:main-k3)"
+      lean: "RestrictedAP.restricted_three_ap_bound"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+    - source: "Theorem 1.2 (thm:main-general), conditional on Milićević, Theorem 2"
+      lean: "RestrictedAP.restricted_kap_bound_quasipoly"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+    - source: "Remark 7.2, k = 4 row, conditional on Gowers–Green–Manners–Tao, Corollary 1.2"
+      lean: "RestrictedAP.restricted_four_ap_bound_polynomial"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+    - source: "Remark 7.2, fixed-height row, conditional on Gowers–Milićević, Theorem 8"
+      lean: "RestrictedAP.restricted_kap_bound_tower"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+    - source: "Theorem 3.1 (thm:general-local-cube)"
+      lean: "RestrictedAP.local_cube_inequality"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+    - source: "Theorem 4.5 (thm:partition)"
+      lean: "RestrictedAP.polynomial_constant_partition"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+    - source: "Proposition 8.2 (prop:small-alphabet-obstruction)"
+      lean: "RestrictedAP.small_alphabet_obstruction"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+
+fidelity:
+  divergences: >-
+    The paper's constants are called effective; the Lean statements assert only their existence.
+    The external inverse theorems of Theorem 1.2 and of the two further table rows are explicit
+    hypotheses (HasInverseBound) rather than proved results. Definition 4.1 is encoded as a
+    predicate on the direction vectors and the affine map. Every difference from the paper is
+    recorded in docs/ERRATA-AND-DEVIATIONS.md (no errata; twelve deviations).
+
+acknowledgements: >-
+  The project uses Lean, Mathlib, Comparator and NanoDa. The workflow (frozen, author-approved
+  statements, one declaration per file, a check that they stay unchanged, an independently
+  reviewed source dependency graph of the paper, and independent audits of every statement and
+  proof assembly) is that of LeanAutoformalizationSkills by Scott Armstrong
+  (https://github.com/scottnarmstrong/LeanAutoformalizationSkills, CC BY 4.0), revision 1837b95,
+  used unmodified; its files are not included here and no endorsement by its author is implied.
