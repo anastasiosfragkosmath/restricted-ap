@@ -1,7 +1,7 @@
 module
 
 public import RestrictedAP.Fourier.Basic
-public import RestrictedAP.Frozen.HasInverseBound
+public import RestrictedAP.Frozen.Definitions
 public import RestrictedAP.Basic.GowersNorm
 
 /-!

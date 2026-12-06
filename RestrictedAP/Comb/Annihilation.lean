@@ -1,7 +1,7 @@
 module
 
 public import RestrictedAP.Comb.Boolean
-public import RestrictedAP.Frozen.IsCombDirections
+public import RestrictedAP.Frozen.Definitions
 public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous

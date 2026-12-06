@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Algebra.BigOperators.Expect
-public import RestrictedAP.Frozen.Ep
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # Elementary Fourier analysis on `𝔽_p^m`

@@ -7,8 +7,7 @@ public import RestrictedAP.Prob.Parameters
 public import RestrictedAP.Basic.GowersNorm
 public import RestrictedAP.Toolbox.GowersRecursion
 public import RestrictedAP.Comb.Embedding
-public import RestrictedAP.Frozen.HasInverseBound
-public import RestrictedAP.Frozen.RestrictedAPDensity
+public import RestrictedAP.Frozen.Definitions
 import Mathlib.Algebra.BigOperators.Expect
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.BernoulliMaskExpect
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # Basic facts about Bernoulli mask expectations

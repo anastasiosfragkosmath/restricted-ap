@@ -1,6 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.RestrictedAPDensity
+public import RestrictedAP.Frozen.Definitions
 import Mathlib.Algebra.Field.ZMod
 
 /-!

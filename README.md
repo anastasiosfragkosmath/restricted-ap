@@ -129,8 +129,12 @@ theorem restricted_kap_bound_quasipoly (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 
 
 `Solution.lean` states the seven theorems with the same statements and proves each by its proof in
 [`RestrictedAP/Proof/`](RestrictedAP/Proof). The same statements, and every definition they use, are
-in [`RestrictedAP/Frozen/`](RestrictedAP/Frozen), one declaration per file, in the exact form the
-author approved before any proof used them.
+in [`RestrictedAP/Frozen/`](RestrictedAP/Frozen), in the exact form the author approved before any
+proof used them: each theorem in a file of its own, and the eighteen definitions together in
+[`RestrictedAP/Frozen/Definitions.lean`](RestrictedAP/Frozen/Definitions.lean), whose imports and
+definition text are those of `Challenge.lean` byte for byte. One module for the definitions makes
+them elaborate to exactly the terms of `Challenge.lean`, which Comparator requires: Lean shares
+auxiliary proofs between the declarations of one file.
 
 The development also proves the paper's supporting results: the Fourier toolbox and the elementary
 $`U^2`$ inverse theorem (`RestrictedAP.hasInverseBound_two`), Cauchy–Schwarz for cubes
@@ -154,11 +158,12 @@ python3 -B scripts/check_proof_policy.py
 ```
 
 The cache command downloads Mathlib's prebuilt files and makes the initial build much faster.
-`lake build` compiles all 93 Lean files of this repository. Do not run `lake update`
+`lake build` compiles all 76 Lean files of this repository. Do not run `lake update`
 merely to verify this checkout: it is a maintainer operation that changes the dependency lockfile.
 The last command scans every Lean file, checks that `Challenge.lean`, `Solution.lean` and
-`RestrictedAP/Frozen/` state the same seven theorems and the same eighteen definitions, and checks
-the transitive axioms of the audited declarations.
+`RestrictedAP/Frozen/` state the same seven theorems, that `RestrictedAP/Frozen/Definitions.lean`
+repeats the imports and the eighteen definitions of `Challenge.lean` byte for byte, and checks the
+transitive axioms of the audited declarations.
 
 To inspect the axiom report of the compared theorems directly, compile a file containing
 
@@ -179,6 +184,10 @@ ships with the toolchain, on the `PATH`):
 ```sh
 lake comparator
 ```
+
+Elsewhere, `lake comparator --inadvisably-no-sandbox` runs the same checks without the sandbox,
+which is only advisable for code you trust. A local run of that command accepted this repository;
+the [verification report](verification-report.md) records it.
 
 ## Errata and deviations
 

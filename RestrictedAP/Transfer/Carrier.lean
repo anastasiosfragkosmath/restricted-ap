@@ -1,9 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.FaceRestrict
-public import RestrictedAP.Frozen.GowersNorm
-public import RestrictedAP.Frozen.AffineCombMap
-public import RestrictedAP.Frozen.IsCombDirections
+public import RestrictedAP.Frozen.Definitions
 import Mathlib.Algebra.BigOperators.Expect
 import Mathlib.Algebra.BigOperators.Pi
 

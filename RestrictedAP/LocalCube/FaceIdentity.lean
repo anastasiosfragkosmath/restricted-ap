@@ -1,8 +1,7 @@
 module
 
 public import RestrictedAP.LocalCube.Directional
-public import RestrictedAP.Frozen.FaceRestrict
-public import RestrictedAP.Frozen.GowersNorm
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # Face identity (Lemma 3.3)

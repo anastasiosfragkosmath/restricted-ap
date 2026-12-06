@@ -1,7 +1,7 @@
 # Verification boundary and reproducible checks
 
-This file intentionally does not claim a Comparator run or a registry verification for this or any
-other revision. Verification evidence applies to the exact commit that was checked.
+This file records local checks, including a local Comparator run; it does not claim a registry
+verification. Verification evidence applies to the exact commit that was checked.
 
 ## Local Lean checks
 
@@ -15,7 +15,7 @@ python3 -B scripts/test_proof_policy.py
 python3 -B scripts/check_proof_policy.py
 ```
 
-The first command downloads Mathlib's prebuilt files. `lake build` compiles all 93 Lean files of
+The first command downloads Mathlib's prebuilt files. `lake build` compiles all 76 Lean files of
 this repository: the library `RestrictedAP`, `Challenge` and `Solution`. Every declaration is checked by
 the Lean kernel when its module is compiled. The only `sorry` warnings are the seven intentional
 placeholders of `Challenge.lean`.
@@ -30,8 +30,11 @@ placeholders of `Challenge.lean`.
 - checks that the seven placeholders of `Challenge.lean` are the bodies of the seven compared theorems
   and that `Challenge.lean` and `Solution.lean` contain only the expected commands;
 - checks that `Challenge.lean`, `Solution.lean` and `RestrictedAP/Frozen/` state the same seven
-  theorems and the same eighteen definitions, character for character, that `Solution.lean` and the
-  frozen files prove each theorem by its proof in `RestrictedAP/Proof/`, and that
+  theorems, character for character, that `RestrictedAP/Frozen/Definitions.lean` has the imports of
+  `Challenge.lean` and repeats its eighteen definitions byte for byte (docstrings included) and
+  nothing else, that `RestrictedAP/Frozen/` holds only that module and the seven theorem files,
+  that `Solution.lean` and the frozen files prove each theorem by its proof in
+  `RestrictedAP/Proof/`, and that
   [`comparator.json`](comparator.json) names exactly these theorems and the standard axioms;
 - prints `#print axioms` for the seven theorems of `Solution.lean` and for 19 declarations of the
   library (the seven frozen theorems and the main supporting results) and requires each to depend only
@@ -42,8 +45,13 @@ Mathlib's `Field (ZMod p)` instance into scope, which `Challenge.lean` does not 
 `attribute [-instance] ZMod.instField` in `Solution.lean` removes it there, so that the statements
 elaborate to the same terms as in `Challenge.lean`. During development the fully elaborated types
 (`set_option pp.all true`) of the seven theorems in `Challenge.lean`, `Solution.lean` and
-`RestrictedAP/Frozen/` were compared and found identical, with a script that is not included here. The
-reproducible check of this equality is `lake comparator` (below), which has not been run.
+`RestrictedAP/Frozen/` were compared and found identical, with a script that is not included here.
+That comparison ignored the names of auxiliary proofs, and so missed that three definitions
+(`gowersNorm`, `tauK`, `partitionConst`) referred to a different auxiliary proof of `Nat.AtLeastTwo 2`
+when each definition was in a file of its own; Comparator rejected that layout, and the definitions
+were then merged into `RestrictedAP/Frozen/Definitions.lean`. The reproducible check of this equality
+is `lake comparator` (below), which compares the exported terms exactly, including every definition
+they use.
 
 To check the axioms of the compared theorems by hand, compile a file containing
 
@@ -61,16 +69,23 @@ import Solution
 
 with `lake env lean <file>`.
 
-Recorded local checks (2026-12-03, on a MacBook Pro (M4 Pro, 24 GB) running macOS):
+Recorded local checks (2026-12-06, on a MacBook Pro (M4 Pro, 24 GB) running macOS):
 
 - a build of this tree with empty project build files, its Mathlib dependencies provisioned from a
-  local copy of the pinned packages instead of `lake exe cache get`, completed with 9,142 jobs; the only
+  local copy of the pinned packages instead of `lake exe cache get`, completed with 9,125 jobs; the only
   `sorry` warnings were the seven of `Challenge.lean`;
-- `scripts/test_proof_policy.py` passed its 18 tests;
+- `scripts/test_proof_policy.py` passed its 20 tests;
 - `scripts/check_proof_policy.py` passed the source, statement and configuration checks, and each audited
   declaration reported exactly `propext`, `Classical.choice` and `Quot.sound`;
 - `lake env leanchecker --fresh Solution`, which replays every declaration of the import closure of
-  `Solution` (Mathlib included) in Lean's kernel, exited with status 0.
+  `Solution` (Mathlib included) in Lean's kernel, exited with status 0;
+- `lake comparator --inadvisably-no-sandbox` (below) printed `Your solution is okay!`: the seven
+  theorems of `Solution.lean` have exactly the statements of `Challenge.lean`, every constant they
+  depend on is identical in both exports, only the permitted axioms are used, and NanoDa and Lean's
+  kernel accept the solution export. With `--paranoid`, which adds every checker bundled with the
+  toolchain, `leanchecker-paranoid`, lean4lean, con-leche and con-ron accepted it as well (the
+  v4.35.0 builds of these checkers; Palomar's own runs use con-ron and con-leche from Lean
+  4.37.0-rc2 for this toolchain).
 
 ## Comparator and NanoDa
 
@@ -86,8 +101,13 @@ lake comparator
 ```
 
 It builds and exports the project inside the sandbox, and checks that the theorems of `Solution.lean`
-prove exactly the statements of `Challenge.lean`, use only the permitted axioms, and are accepted by the
-Lean kernel and by NanoDa. It has not yet been run on this repository.
+prove exactly the statements of `Challenge.lean`, that every constant those statements depend on
+(the definitions included) is the same term in both exports, that only the permitted axioms are used,
+and that the Lean kernel and NanoDa accept the solution. The sandbox needs Linux; elsewhere,
+`lake comparator --inadvisably-no-sandbox` runs the same checks without it, which is only advisable
+for code one trusts. That is how the run recorded above was made, on macOS. Palomar runs Comparator
+itself, in its own sandbox and with a second independent kernel; no Palomar verification is claimed
+here.
 
 The external inverse theorems used by Theorem 1.2 and by the two table rows are hypotheses of those
 theorems, not proved results; see the [semantic audit](semantic-audit.md) and the

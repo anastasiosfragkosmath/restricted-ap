@@ -165,8 +165,8 @@ review:
     statements against the paper before approval, the source dependency graph of the paper, the
     proof assembly of each of the seven main results (statement equal to the approved text, no
     hypothesis smuggled into the proof, standard axioms only) and this release. No human referee
-    has reviewed the Lean development. Comparator verification and registry/editorial review
-    remain external.
+    has reviewed the Lean development. A local lake comparator run accepted the solution;
+    registry verification and editorial review remain external.
 
 alignment:
   namespace: "RestrictedAP"
@@ -175,37 +175,37 @@ alignment:
       lean: "RestrictedAP.restricted_three_ap_bound"
       module: "Solution.lean"
       status: "proved"
-      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+      note: "Standard axioms only; proof assembly independently audited; accepted by a local lake comparator run (Lean kernel and NanoDa)."
     - source: "Theorem 1.2 (thm:main-general), conditional on Milićević, Theorem 2"
       lean: "RestrictedAP.restricted_kap_bound_quasipoly"
       module: "Solution.lean"
       status: "proved"
-      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+      note: "Standard axioms only; proof assembly independently audited; accepted by a local lake comparator run (Lean kernel and NanoDa)."
     - source: "Remark 7.2, k = 4 row, conditional on Gowers–Green–Manners–Tao, Corollary 1.2"
       lean: "RestrictedAP.restricted_four_ap_bound_polynomial"
       module: "Solution.lean"
       status: "proved"
-      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+      note: "Standard axioms only; proof assembly independently audited; accepted by a local lake comparator run (Lean kernel and NanoDa)."
     - source: "Remark 7.2, fixed-height row, conditional on Gowers–Milićević, Theorem 8"
       lean: "RestrictedAP.restricted_kap_bound_tower"
       module: "Solution.lean"
       status: "proved"
-      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+      note: "Standard axioms only; proof assembly independently audited; accepted by a local lake comparator run (Lean kernel and NanoDa)."
     - source: "Theorem 3.1 (thm:general-local-cube)"
       lean: "RestrictedAP.local_cube_inequality"
       module: "Solution.lean"
       status: "proved"
-      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+      note: "Standard axioms only; proof assembly independently audited; accepted by a local lake comparator run (Lean kernel and NanoDa)."
     - source: "Theorem 4.5 (thm:partition)"
       lean: "RestrictedAP.polynomial_constant_partition"
       module: "Solution.lean"
       status: "proved"
-      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+      note: "Standard axioms only; proof assembly independently audited; accepted by a local lake comparator run (Lean kernel and NanoDa)."
     - source: "Proposition 8.2 (prop:small-alphabet-obstruction)"
       lean: "RestrictedAP.small_alphabet_obstruction"
       module: "Solution.lean"
       status: "proved"
-      note: "Standard axioms only; proof assembly independently audited; Comparator not yet run."
+      note: "Standard axioms only; proof assembly independently audited; accepted by a local lake comparator run (Lean kernel and NanoDa)."
 
 fidelity:
   divergences: >-
@@ -217,8 +217,8 @@ fidelity:
 
 acknowledgements: >-
   The project uses Lean, Mathlib, Comparator and NanoDa. The workflow (frozen, author-approved
-  statements, one declaration per file, a check that they stay unchanged, an independently
-  reviewed source dependency graph of the paper, and independent audits of every statement and
-  proof assembly) is that of LeanAutoformalizationSkills by Scott Armstrong
+  statements, one declaration per file during the proof work, a check that they stay unchanged,
+  an independently reviewed source dependency graph of the paper, and independent audits of every
+  statement and proof assembly) is that of LeanAutoformalizationSkills by Scott Armstrong
   (https://github.com/scottnarmstrong/LeanAutoformalizationSkills, CC BY 4.0), revision 1837b95,
   used unmodified; its files are not included here and no endorsement by its author is implied.

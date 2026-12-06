@@ -7,8 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Pi
-public import RestrictedAP.Frozen.RestrictedAPDensity
-public import RestrictedAP.Frozen.HasInverseBound
+public import RestrictedAP.Frozen.Definitions
 import RestrictedAP.Proof.KAPBoundTower
 
 /-!

@@ -1,9 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.IsCombDirections
-public import RestrictedAP.Frozen.AffineCombMap
-public import RestrictedAP.Frozen.StepAlphabet
-public import RestrictedAP.Frozen.IsRestrictedAPFree
+public import RestrictedAP.Frozen.Definitions
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
 /-!

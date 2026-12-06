@@ -1,6 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.ThetaPK
+public import RestrictedAP.Frozen.Definitions
 public import RestrictedAP.Prob.Mixture
 
 /-!

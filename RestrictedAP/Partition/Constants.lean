@@ -1,7 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.PartitionConst
-public import RestrictedAP.Frozen.PartitionThreshold
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # Facts about the constants `c_{p,R,d}` and `N_{p,R,d}` of Theorem 4.5

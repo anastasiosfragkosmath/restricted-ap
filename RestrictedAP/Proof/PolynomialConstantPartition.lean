@@ -7,10 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Pi
-public import RestrictedAP.Frozen.IsCombDirections
-public import RestrictedAP.Frozen.AffineCombMap
-public import RestrictedAP.Frozen.PartitionConst
-public import RestrictedAP.Frozen.PartitionThreshold
+public import RestrictedAP.Frozen.Definitions
 import RestrictedAP.Comb.Annihilation
 import RestrictedAP.Partition.Compose
 import RestrictedAP.Partition.Constants

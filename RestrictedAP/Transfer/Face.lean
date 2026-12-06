@@ -1,7 +1,7 @@
 module
 
 public import RestrictedAP.Transfer.Defs
-public import RestrictedAP.Frozen.HasInverseBound
+public import RestrictedAP.Frozen.Definitions
 public import RestrictedAP.Comb.Embedding
 public import RestrictedAP.Fourier.Basic
 import Mathlib.Algebra.BigOperators.Expect

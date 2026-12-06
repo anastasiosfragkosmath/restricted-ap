@@ -4,7 +4,7 @@ public import RestrictedAP.Assembly.Bridge
 public import RestrictedAP.Conversion.Polynomial
 public import RestrictedAP.Conversion.Quasipolynomial
 public import RestrictedAP.Conversion.Tower
-public import RestrictedAP.Frozen.RestrictedAPDensity
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # Assembly of the main bounds as generic conditional lemmas

@@ -8,9 +8,10 @@ This guard is not Comparator and not an independent kernel. It checks:
    contain exactly its seven intentional placeholders, each the whole body of one compared theorem;
 2. that `Solution.lean` states the seven compared theorems with exactly the statements of
    `Challenge.lean` and proves each by its proof in `RestrictedAP/Proof/`, that the frozen
-   theorems in `RestrictedAP/Frozen` have the same statements and proofs, and that each definition
-   stated in `Challenge.lean` is the frozen definition in `RestrictedAP/Frozen`, character for
-   character;
+   theorems in `RestrictedAP/Frozen` have the same statements and proofs, and that
+   `RestrictedAP/Frozen/Definitions.lean` has the imports of `Challenge.lean` and repeats its text
+   from `@[expose] public noncomputable section` to the end of the last definition byte for byte,
+   and nothing else (so that the eighteen definitions elaborate to the same terms);
 3. that `comparator.json` names exactly the seven compared theorems and permits only `propext`,
    `Classical.choice` and `Quot.sound`;
 4. unless `--source-only` is given: the transitive axioms of the audited declarations, by Lean's
@@ -47,27 +48,18 @@ CHALLENGE_THEOREMS = {
     "small_alphabet_obstruction": "SmallAlphabetObstruction.lean",
 }
 COMPARED = tuple(NAMESPACE + "." + name for name in CHALLENGE_THEOREMS)
-# Definition stated in Challenge.lean -> the frozen file that defines it.
-CHALLENGE_DEFINITIONS = {
-    "stepAlphabet": "StepAlphabet.lean",
-    "IsRestrictedAPFree": "IsRestrictedAPFree.lean",
-    "restrictedAPDensity": "RestrictedAPDensity.lean",
-    "ep": "Ep.lean",
-    "gowersCubeAvg": "GowersCubeAvg.lean",
-    "gowersNorm": "GowersNorm.lean",
-    "faceRestrict": "FaceRestrict.lean",
-    "bernoulliMaskExpect": "BernoulliMaskExpect.lean",
-    "faceGowersMass": "FaceGowersMass.lean",
-    "progressionAvg": "ProgressionAvg.lean",
-    "tauK": "TauK.lean",
-    "qP": "QP.lean",
-    "thetaPK": "ThetaPK.lean",
-    "HasInverseBound": "HasInverseBound.lean",
-    "IsCombDirections": "IsCombDirections.lean",
-    "affineCombMap": "AffineCombMap.lean",
-    "partitionConst": "PartitionConst.lean",
-    "partitionThreshold": "PartitionThreshold.lean",
-}
+# The definitions stated in Challenge.lean, in order. They are defined once more, with the same
+# text in the same single-module context, in RestrictedAP/Frozen/Definitions.lean: Lean shares
+# auxiliary proofs between the declarations of one file, and Comparator compares terms exactly.
+CHALLENGE_DEFINITIONS = (
+    "stepAlphabet", "IsRestrictedAPFree", "restrictedAPDensity", "ep", "gowersCubeAvg",
+    "gowersNorm", "faceRestrict", "bernoulliMaskExpect", "faceGowersMass", "progressionAvg",
+    "tauK", "qP", "thetaPK", "HasInverseBound", "IsCombDirections", "affineCombMap",
+    "partitionConst", "partitionThreshold",
+)
+FROZEN_DEFINITIONS = FROZEN / "Definitions.lean"
+FROZEN_FILES = frozenset({FROZEN_DEFINITIONS.name, *CHALLENGE_THEOREMS.values()})
+SECTION_START = "@[expose] public noncomputable section"
 # Two probes: Solution re-states the compared theorems under the frozen names, so it cannot be
 # imported together with the frozen theorem files.
 SOLUTION_AUDIT = COMPARED
@@ -107,6 +99,13 @@ CHALLENGE_COMMANDS = re.compile(
     r"(module|public import Mathlib(\.[A-Za-z0-9_.]+)?|@\[expose\] public noncomputable section|"
     r"open( scoped)? [A-Za-z][A-Za-z0-9_. ]*|set_option autoImplicit false|"
     r"namespace [A-Za-z][A-Za-z0-9_.]*|end [A-Za-z][A-Za-z0-9_.]*|def \S+ .*|theorem \S+ .*)"
+)
+# Top-level commands allowed in RestrictedAP/Frozen/Definitions.lean: those of Challenge.lean
+# without theorems.
+DEFINITIONS_COMMANDS = re.compile(
+    r"(module|public import Mathlib(\.[A-Za-z0-9_.]+)?|@\[expose\] public noncomputable section|"
+    r"open( scoped)? [A-Za-z][A-Za-z0-9_. ]*|set_option autoImplicit false|"
+    r"namespace [A-Za-z][A-Za-z0-9_.]*|end [A-Za-z][A-Za-z0-9_.]*|def \S+ .*)"
 )
 IDENT_CHAR = re.compile(r"[A-Za-z0-9_'!?Ͱ-Ͽἀ-῿₀-ₜᵢ-ᵪ]")
 CHAR_LITERAL = re.compile(r"'(\\(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^'\\\n])'")
@@ -232,13 +231,19 @@ def validate_solution_source(solution: str) -> None:
                              f"{line.strip()[:60]}")
 
 
-def unique_span(source: str, pattern: str, where: str, what: str, group: int = 0) -> str:
-    """Locate `pattern` in the masked source, exactly once, and return the original text there
-    (masking preserves offsets, so a commented-out decoy cannot be matched)."""
+def unique_match(source: str, pattern: str, where: str, what: str) -> re.Match:
+    """Locate `pattern` in the masked source, exactly once (masking preserves offsets, so a
+    commented-out decoy cannot be matched)."""
     matches = list(re.finditer(pattern, mask(source), re.MULTILINE | re.DOTALL))
     if len(matches) != 1:
         raise ValueError(f"{where} must contain exactly one {what}; found {len(matches)}")
-    return source[matches[0].start(group):matches[0].end(group)]
+    return matches[0]
+
+
+def unique_span(source: str, pattern: str, where: str, what: str, group: int = 0) -> str:
+    """The original text at the unique match of `pattern` in the masked source."""
+    match = unique_match(source, pattern, where, what)
+    return source[match.start(group):match.end(group)]
 
 
 def theorem_statement(source: str, name: str, where: str) -> str:
@@ -247,11 +252,36 @@ def theorem_statement(source: str, name: str, where: str) -> str:
                        where, f"theorem {name}", group=1).strip()
 
 
-def definition_text(source: str, name: str, where: str) -> str:
-    """The text of `def <name>` through the end of its body (the next blank or `end` line)."""
-    text = unique_span(source, rf"^(?:noncomputable )?def {re.escape(name)}\b.*?(?=^\s*$|^end\b)",
-                       where, f"definition {name}")
-    return "\n".join(line.rstrip() for line in text.strip().splitlines())
+def definitions_section(source: str, where: str) -> tuple[list[str], str]:
+    """The import lines, and the original text from `@[expose] public noncomputable section` to
+    the end of the last definition of `CHALLENGE_DEFINITIONS`, docstrings included."""
+    imports = re.findall(r"^(?:public\s+)?import\s+\S+[ \t]*$", mask(source), re.MULTILINE)
+    start = unique_match(source, rf"^{re.escape(SECTION_START)}[ \t]*$", where, SECTION_START).start()
+    last = CHALLENGE_DEFINITIONS[-1]
+    end = unique_match(source, rf"^def {re.escape(last)}\b.*?(?=^\s*$|^end\b)", where,
+                       f"definition {last}").end()
+    if end <= start:
+        raise ValueError(f"{where}: the definition {last} precedes `{SECTION_START}`")
+    return imports, source[start:end].rstrip()
+
+
+def validate_definitions_source(source: str) -> None:
+    """RestrictedAP/Frozen/Definitions.lean: only module, Mathlib imports, the section commands and
+    the eighteen definitions, ending with `end RestrictedAP` right after the last definition."""
+    where = "RestrictedAP/Frozen/Definitions.lean"
+    masked = mask(source)
+    for number, line in enumerate(masked.splitlines(), start=1):
+        if line.strip() and not line[0].isspace() and not DEFINITIONS_COMMANDS.fullmatch(line.rstrip()):
+            raise ValueError(f"{where}:{number}: command not allowed in the frozen definitions: "
+                             f"{line.strip()[:60]}")
+    defined = re.findall(r"^def (\S+)", masked, re.MULTILINE)
+    if defined != list(CHALLENGE_DEFINITIONS):
+        raise ValueError(f"{where} defines {defined}, expected {list(CHALLENGE_DEFINITIONS)} in order")
+    last = CHALLENGE_DEFINITIONS[-1]
+    end = unique_match(source, rf"^def {re.escape(last)}\b.*?(?=^\s*$|^end\b)", where,
+                       f"definition {last}").end()
+    if masked[end:].strip() != f"end {NAMESPACE}":
+        raise ValueError(f"{where} must end with `end {NAMESPACE}` right after the definition {last}")
 
 
 def proved_by_its_proof(source: str, name: str) -> bool:
@@ -286,15 +316,19 @@ def check_statements() -> None:
                             (frozen_source, f"RestrictedAP/Frozen/{frozen_file}")):
             if not proved_by_its_proof(text, name):
                 raise ValueError(f"{where} must prove {name} by {NAMESPACE}.Proof.{name}")
-    for name, frozen_file in CHALLENGE_DEFINITIONS.items():
-        if definition_text(challenge, name, "Challenge.lean") != definition_text(
-                (FROZEN / frozen_file).read_text(encoding="utf-8"), name,
-                f"RestrictedAP/Frozen/{frozen_file}"):
-            raise ValueError(f"the definition {name} of Challenge.lean is not the frozen one")
-    defined = set(re.findall(r"^(?:noncomputable )?def (\S+)", mask(challenge), re.MULTILINE))
-    if defined != set(CHALLENGE_DEFINITIONS):
-        raise ValueError(f"Challenge.lean defines {sorted(defined)}, expected "
-                         f"{sorted(CHALLENGE_DEFINITIONS)}")
+    frozen_files = {path.name for path in FROZEN.iterdir()}
+    if frozen_files != FROZEN_FILES:
+        raise ValueError(f"RestrictedAP/Frozen must contain exactly {sorted(FROZEN_FILES)}; "
+                         f"found {sorted(frozen_files)}")
+    definitions = FROZEN_DEFINITIONS.read_text(encoding="utf-8")
+    validate_definitions_source(definitions)
+    if definitions_section(challenge, "Challenge.lean") != definitions_section(
+            definitions, "RestrictedAP/Frozen/Definitions.lean"):
+        raise ValueError("RestrictedAP/Frozen/Definitions.lean must have the imports of "
+                         "Challenge.lean and repeat its definition section byte for byte")
+    defined = re.findall(r"^(?:noncomputable )?def (\S+)", mask(challenge), re.MULTILINE)
+    if defined != list(CHALLENGE_DEFINITIONS):
+        raise ValueError(f"Challenge.lean defines {defined}, expected {list(CHALLENGE_DEFINITIONS)}")
     stated = set(re.findall(r"^theorem (\S+)", mask(challenge), re.MULTILINE))
     if stated != set(CHALLENGE_THEOREMS):
         raise ValueError(f"Challenge.lean states {sorted(stated)}, expected "
@@ -335,7 +369,7 @@ def check_config() -> None:
 
 def check_sources() -> None:
     files = lean_sources()
-    if len(files) < 80:
+    if len(files) < 70:
         raise ValueError("too few Lean files found; refusing an empty scan")
     matches = []
     for path in files:
@@ -350,8 +384,9 @@ def check_sources() -> None:
     check_config()
     print(f"PASS: source policy ({len(files)} Lean files, all modules; the seven placeholders of "
           "Challenge.lean are the bodies of the compared theorems).")
-    print("PASS: Challenge, Solution and RestrictedAP/Frozen state the same seven theorems and "
-          "the same eighteen definitions; comparator.json names exactly those theorems.")
+    print("PASS: Challenge, Solution and RestrictedAP/Frozen state the same seven theorems, and "
+          "RestrictedAP/Frozen/Definitions.lean repeats the imports and the eighteen definitions of "
+          "Challenge.lean byte for byte; comparator.json names exactly those theorems.")
 
 
 def validate_reports(output: str, expected) -> None:

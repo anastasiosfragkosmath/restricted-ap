@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import RestrictedAP.Toolbox.BoxCS
-public import RestrictedAP.Frozen.BernoulliMaskExpect
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # Pushforward of product weights (helpers for Theorem 3.1)

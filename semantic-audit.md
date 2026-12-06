@@ -4,8 +4,9 @@ This file records how the Lean statements correspond to the results of *Quantita
 restricted $`k`$-term progressions* ([`sources/restricted_kap_bounds.tex`](sources/restricted_kap_bounds.tex);
 line numbers below refer to that file). Every statement and definition listed here is in
 [`RestrictedAP/Frozen/`](RestrictedAP/Frozen) in the exact form the author approved before any proof
-used it, and is restated verbatim in [`Challenge.lean`](Challenge.lean) and
-[`Solution.lean`](Solution.lean). Intentional differences from the paper are collected in
+used it (the theorems one per file, the definitions together in `Definitions.lean`), and is restated
+verbatim in [`Challenge.lean`](Challenge.lean) (the theorems also in
+[`Solution.lean`](Solution.lean)). Intentional differences from the paper are collected in
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md).
 
 ## Headline results
@@ -84,5 +85,5 @@ Paths are relative to [`RestrictedAP/`](RestrictedAP); all names are in the name
   paper, which uses them only through their stated conclusions (lines 125-135). Their proofs are
   not checked here. Theorem 1.1, Theorem 3.1, Theorem 4.5 and Proposition 8.2 use no external input.
 - The paper calls its constants effective; the Lean statements assert their existence only.
-- The checks run locally are listed in the [verification report](verification-report.md).
-  Comparator and NanoDa have not been run on this repository.
+- The checks run locally, including a local Comparator run with NanoDa, are listed in the
+  [verification report](verification-report.md). No registry verification is claimed.

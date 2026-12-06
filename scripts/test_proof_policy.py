@@ -9,14 +9,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_proof_policy import (  # noqa: E402
+    CHALLENGE_DEFINITIONS,
     CHALLENGE_THEOREMS,
     FORBIDDEN,
+    definitions_section,
     mask,
     proved_by_its_proof,
     theorem_statement,
     unique_object,
     validate_challenge_source,
     validate_config,
+    validate_definitions_source,
     validate_reports,
     validate_solution_source,
 )
@@ -113,6 +116,41 @@ class PolicyTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad[-40:]), self.assertRaises(ValueError):
                 validate_challenge_source(bad)
+
+    @staticmethod
+    def definitions_pair() -> tuple[str, str]:
+        head = ("module\n\npublic import Mathlib.Data.ZMod.Basic\n\n/-! doc -/\n\n"
+                "@[expose] public noncomputable section\n\nnamespace RestrictedAP\n\n")
+        body = "\n\n".join(f"/-- doc of {name} -/\ndef {name} : Nat :=\n  0"
+                           for name in CHALLENGE_DEFINITIONS)
+        challenge = head + body + "\n\n/-- t -/\ntheorem t : True := by\n  sorry\n\nend RestrictedAP\n"
+        definitions = head.replace("/-! doc -/", "/-! another doc -/") + body + "\n\nend RestrictedAP\n"
+        return challenge, definitions
+
+    def test_definitions_module_repeats_the_challenge(self):
+        challenge, definitions = self.definitions_pair()
+        validate_definitions_source(definitions)
+        self.assertEqual(definitions_section(challenge, "c"), definitions_section(definitions, "d"))
+
+    def test_definitions_module_drift_is_rejected(self):
+        challenge, definitions = self.definitions_pair()
+        first, last = CHALLENGE_DEFINITIONS[0], CHALLENGE_DEFINITIONS[-1]
+        for bad in (definitions.replace(f"def {last} : Nat :=\n  0", f"def {last} : Nat :=\n  1"),
+                    definitions.replace("public import Mathlib.Data.ZMod.Basic",
+                                        "public import Mathlib.Data.ZMod.Basic\n"
+                                        "public import Mathlib.Data.Fintype.Pi"),
+                    definitions.replace(f"/-- doc of {first} -/", "/-- changed -/"),
+                    definitions.replace("namespace RestrictedAP", "open Real\n\nnamespace RestrictedAP")):
+            with self.subTest(bad=bad[:80]):
+                self.assertNotEqual(definitions_section(challenge, "c"),
+                                    definitions_section(bad, "d"))
+        for bad in (definitions.replace("\nend RestrictedAP", "\ntheorem x : True := trivial\n\nend RestrictedAP"),
+                    definitions.replace("namespace RestrictedAP\n", "namespace RestrictedAP\n\n"
+                                        "instance : Inhabited Nat := ⟨0⟩\n"),
+                    definitions.replace(f"def {first} :", "def renamed :"),
+                    definitions.replace("\nend RestrictedAP", "\ndef extra : Nat :=\n  0\n\nend RestrictedAP")):
+            with self.subTest(bad=bad[-60:]), self.assertRaises(ValueError):
+                validate_definitions_source(bad)
 
     def test_proved_by_its_proof(self):
         name = next(iter(CHALLENGE_THEOREMS))

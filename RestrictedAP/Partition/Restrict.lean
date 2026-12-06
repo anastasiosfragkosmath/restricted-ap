@@ -1,7 +1,7 @@
 module
 
 public import RestrictedAP.Partition.Degree
-public import RestrictedAP.Frozen.AffineCombMap
+public import RestrictedAP.Frozen.Definitions
 public import Mathlib.Data.ZMod.Basic
 
 /-!

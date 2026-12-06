@@ -1,6 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.GowersNorm
+public import RestrictedAP.Frozen.Definitions
 import Mathlib.Basic.Complex.BigOperators
 
 /-!

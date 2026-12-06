@@ -2,7 +2,7 @@ module
 
 public import RestrictedAP.Transfer.Defs
 public import RestrictedAP.Toolbox.Telescope
-public import RestrictedAP.Frozen.IsRestrictedAPFree
+public import RestrictedAP.Frozen.Definitions
 import Mathlib.Algebra.BigOperators.Expect
 import Mathlib.Analysis.Complex.ExponentialBounds
 

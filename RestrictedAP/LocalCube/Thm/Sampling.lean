@@ -2,8 +2,7 @@ module
 
 public import RestrictedAP.LocalCube.Thm.Pushforward
 public import RestrictedAP.Prob.Parameters
-public import RestrictedAP.Frozen.StepAlphabet
-public import RestrictedAP.Frozen.ProgressionAvg
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # Step 1 of Theorem 3.1: the sampling representation of `(x, d)`

@@ -1,6 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.TauK
+public import RestrictedAP.Frozen.Definitions
 import Mathlib.Algebra.BigOperators.Field
 
 /-!

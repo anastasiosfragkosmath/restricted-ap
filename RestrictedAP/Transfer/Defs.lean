@@ -1,11 +1,6 @@
 module
 
-public import RestrictedAP.Frozen.ProgressionAvg
-public import RestrictedAP.Frozen.StepAlphabet
-public import RestrictedAP.Frozen.FaceGowersMass
-public import RestrictedAP.Frozen.ThetaPK
-public import RestrictedAP.Frozen.IsCombDirections
-public import RestrictedAP.Frozen.AffineCombMap
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # Definitions for the density-increment transfer (Proposition 5.1)

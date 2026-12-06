@@ -8,8 +8,7 @@ public import RestrictedAP.InverseGlue.Increment
 public import RestrictedAP.InverseGlue.IncrementQuasi
 public import RestrictedAP.InverseGlue.IncrementTower
 public import RestrictedAP.Fourier.U2
-public import RestrictedAP.Frozen.HasInverseBound
-public import RestrictedAP.Frozen.RestrictedAPDensity
+public import RestrictedAP.Frozen.Definitions
 
 /-!
 # The four main bounds, conditional on the local cube conclusion

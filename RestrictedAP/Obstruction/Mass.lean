@@ -1,7 +1,7 @@
 module
 
 public import RestrictedAP.Obstruction.Tensor
-public import RestrictedAP.Frozen.FaceGowersMass
+public import RestrictedAP.Frozen.Definitions
 import Mathlib
 
 /-!
