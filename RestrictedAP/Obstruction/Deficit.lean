@@ -2,7 +2,15 @@ module
 
 public import RestrictedAP.Obstruction.Tensor
 public import Mathlib.NumberTheory.Real.Irrational
-import Mathlib
+import Mathlib.Algebra.Order.Star.Rat
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Std.Internal.Order.Automation
 
 /-!
 # The one-coordinate norm deficit

@@ -12,8 +12,8 @@ public import Mathlib.Data.Fintype.Pi
 /-!
 # Challenge: *Quantitative bounds for restricted `k`-term progressions*
 
-Statements of the main results of the paper (`sources/restricted_kap_bounds.tex`, December 3,
-2026), with Mathlib imports only. Let `r_{p,k}(n)` be the largest density of a subset of
+Statements of the main results of the paper (manuscript of December 3, 2026; line numbers refer to
+its LaTeX source, SHA-256 `567eda51ec60a06aa6e36e464204bfa9df055414f91417ebc43dc4e644300810`), with Mathlib imports only. Let `r_{p,k}(n)` be the largest density of a subset of
 `𝔽_p^n` (`p` prime, `3 ≤ k ≤ p`) with no progression `x, x+d, …, x+(k-1)d` whose direction `d` is
 a nonzero vector with every coordinate in `{0, 1, …, k-1}`.
 
@@ -26,6 +26,9 @@ a nonzero vector with every coordinate in `{0, 1, …, k-1}`.
   and on a fixed-height tower inverse theorem (Gowers–Milićević), each stated as `hinv`.
 * `local_cube_inequality` (Theorem 3.1), `polynomial_constant_partition` (Theorem 4.5) and
   `small_alphabet_obstruction` (Proposition 8.2): the internal components and the obstruction.
+* `restricted_kap_bound_quasipoly_unconditional`, `restricted_four_ap_bound_polynomial_unconditional`,
+  `restricted_kap_bound_tower_unconditional`: the three bounds above without the `hinv` hypothesis,
+  now that the inverse theorems are proved.
 
 The constants called "effective" in the paper are asserted to exist only; effectivity is not
 formalized. Every definition is the frozen, author-approved definition of the same name.
@@ -260,6 +263,38 @@ theorem small_alphabet_obstruction (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 3 �
       (∀ r : ℕ, 2 ≤ r → ∀ θ : ℝ, 0 < θ → θ ≤ 1 → ∀ e : ℝ, 0 < e →
         ¬ ∀ (n : ℕ) (f : Fin k → (Fin n → ZMod p) → ℂ), (∀ j x, ‖f j x‖ ≤ 1) →
           ∀ i : Fin k, ‖progressionAvg p k n D f‖ ^ e ≤ faceGowersMass p n r θ (f i)) := by
+  sorry
+
+/-- **Theorem 1.2, unconditional** (`thm:main-general`, lines 112-123). Let `p` be prime and
+`4 ≤ k ≤ p`. There are an exponent `A ≥ 1` (that of Milićević's quasipolynomial `U^{k-1}` inverse
+theorem, now proved) and `C, c > 0` with `r_{p,k}(n) ≤ C exp[-c (log log log n)^{1/A}]` for all
+sufficiently large `n`. -/
+theorem restricted_kap_bound_quasipoly_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)
+    (hkp : k ≤ p) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+      restrictedAPDensity p k n ≤
+        C * Real.exp (-(c * Real.log (Real.log (Real.log (n : ℝ))) ^ (1 / A))) := by
+  sorry
+
+/-- **Sharper four-term bound, unconditional** (table row 3; Remark 7.2, lines 2203-2205). There
+is an absolute `B₀ > 0` (from the polynomial `U^3` inverse theorem of Gowers–Green–Manners–Tao,
+now proved, with exponent `B = B₀ p³`) such that for every prime `p ≥ 5`,
+`r_{p,4}(n) ≤ C_p (log log n)^{-1/(31 + 4 B₀ p³)}` for all sufficiently large `n`. -/
+theorem restricted_four_ap_bound_polynomial_unconditional :
+    ∃ B₀ : ℝ, 0 < B₀ ∧ ∀ (p : ℕ) [Fact p.Prime], 4 ≤ p →
+      ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
+        restrictedAPDensity p 4 n ≤
+          C * Real.log (Real.log (n : ℝ)) ^ (-1 / (31 + 4 * (B₀ * (p : ℝ) ^ 3))) := by
+  sorry
+
+/-- **Fixed-height bound, unconditional** (table row 4; Remark 7.2, lines 2206-2210). Let `p` be
+prime, `4 ≤ k ≤ p` and `h ≥ 1`. There are `C` and `c > 0` with `r_{p,k}(n) ≤ C (log^{(h+2)} n)^{-c}`
+for all sufficiently large `n`. (It follows from the unconditional Theorem 1.2; the tower inverse
+theorem of Gowers–Milićević is not needed.) -/
+theorem restricted_kap_bound_tower_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)
+    (hkp : k ≤ p) (h : ℕ) (hh : 1 ≤ h) :
+    ∃ C c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+      restrictedAPDensity p k n ≤ C * (Real.log^[h + 2] (n : ℝ)) ^ (-c) := by
   sorry
 
 end RestrictedAP

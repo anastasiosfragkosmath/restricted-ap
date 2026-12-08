@@ -1,7 +1,7 @@
 name = "RestrictedAP"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["RestrictedAP", "Challenge", "Solution"]
+defaultTargets = ["RestrictedAP", "RestrictedAPInverse", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -10,12 +10,24 @@ relaxedAutoImplicit = false
 
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.35.0"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b5247b08f113aa4b0a7e8d7eff83846c3a7c672b"
+
+[[require]]
+name = "pfr"
+git = "https://github.com/teorth/pfr"
+rev = "33488bffbe72da5f8939701e89d1ccc0d6954ce6"
 
 [[lean_lib]]
 name = "RestrictedAP"
 globs = ["RestrictedAP", "RestrictedAP.+"]
+
+# The library of the inverse theorems used by the unconditional theorems (developed as a separate
+# project and shipped here): Milicevic's quasipolynomial U^k inverse theorem and the
+# Gowers-Green-Manners-Tao U^3 inverse theorem over F_p, with the results they use.
+[[lean_lib]]
+name = "RestrictedAPInverse"
+globs = ["RestrictedAPInverse", "RestrictedAPInverse.+"]
 
 # Comparator Challenge (comparator.json): the statements of the main results with Mathlib imports
 # only; Solution.lean states the same theorems and proves them.

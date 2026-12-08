@@ -8,7 +8,12 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Pi
 public import RestrictedAP.Frozen.Definitions
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import RestrictedAP.Obstruction.Embedding
 import RestrictedAP.Obstruction.Deficit
 import RestrictedAP.Obstruction.Mass

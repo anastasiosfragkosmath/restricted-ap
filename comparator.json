@@ -8,7 +8,10 @@
     "RestrictedAP.restricted_kap_bound_tower",
     "RestrictedAP.local_cube_inequality",
     "RestrictedAP.polynomial_constant_partition",
-    "RestrictedAP.small_alphabet_obstruction"
+    "RestrictedAP.small_alphabet_obstruction",
+    "RestrictedAP.restricted_kap_bound_quasipoly_unconditional",
+    "RestrictedAP.restricted_four_ap_bound_polynomial_unconditional",
+    "RestrictedAP.restricted_kap_bound_tower_unconditional"
   ],
   "permitted_axioms": [
     "propext",

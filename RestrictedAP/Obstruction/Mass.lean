@@ -2,7 +2,8 @@ module
 
 public import RestrictedAP.Obstruction.Tensor
 public import RestrictedAP.Frozen.Definitions
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Std.Internal.Order.Automation
 
 /-!
 # The face mass of a tensor-product input

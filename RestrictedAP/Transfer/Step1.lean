@@ -25,7 +25,7 @@ variable {p : ℕ} [NeZero p] {k n : ℕ}
 
 /-- The progression average as a multilinear form in its `k` function arguments. -/
 noncomputable def progressionForm (p k n : ℕ) [NeZero p] (D : Finset (ZMod p)) :
-    MultilinearMap ℂ (fun _ : Fin k => (Fin n → ZMod p) → ℂ) ℂ :=
+    MultilinearMap (RingHom.id ℂ) (fun _ : Fin k => (Fin n → ZMod p) → ℂ) ℂ :=
   (((Fintype.card (Fin n → ZMod p) : ℂ))⁻¹) •
     ∑ x : Fin n → ZMod p,
       (((Fintype.piFinset (fun _ : Fin n => D)).card : ℂ)⁻¹) •

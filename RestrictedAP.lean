@@ -16,6 +16,8 @@ public import RestrictedAP.Toolbox.BoxCS
 public import RestrictedAP.Toolbox.GowersRecursion
 public import RestrictedAP.Toolbox.LogIneq
 public import RestrictedAP.Toolbox.Telescope
+public import RestrictedAP.Unconditional.Glue
+public import RestrictedAP.Unconditional.TowerCompare
 public import RestrictedAP.LocalCube.Directional
 public import RestrictedAP.LocalCube.FaceIdentity
 public import RestrictedAP.LocalCube.Subgroup

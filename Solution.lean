@@ -14,11 +14,14 @@ public import RestrictedAP.Proof.KAPBoundTower
 public import RestrictedAP.Proof.LocalCubeInequality
 public import RestrictedAP.Proof.PolynomialConstantPartition
 public import RestrictedAP.Proof.SmallAlphabetObstruction
+public import RestrictedAP.Proof.KAPBoundQuasipolyUnconditional
+public import RestrictedAP.Proof.FourAPBoundPolynomialUnconditional
+public import RestrictedAP.Proof.KAPBoundTowerUnconditional
 
 /-!
 # Solution: the main results of *Quantitative bounds for restricted `k`-term progressions*
 
-The seven theorems of `Challenge.lean`, with the same names and statements (character for character the statements in
+The ten theorems of `Challenge.lean`, with the same names and statements (character for character the statements in
 `RestrictedAP/Frozen/*.lean`, checked by `scripts/check_proof_policy.py`), each proved by its proof in
 `RestrictedAP/Proof/`. All definitions are the frozen definitions of the same names.
 -/
@@ -141,5 +144,37 @@ theorem small_alphabet_obstruction (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 3 �
         ¬ ∀ (n : ℕ) (f : Fin k → (Fin n → ZMod p) → ℂ), (∀ j x, ‖f j x‖ ≤ 1) →
           ∀ i : Fin k, ‖progressionAvg p k n D f‖ ^ e ≤ faceGowersMass p n r θ (f i)) :=
   by exact RestrictedAP.Proof.small_alphabet_obstruction
+
+/-- **Theorem 1.2, unconditional** (`thm:main-general`, lines 112-123). Let `p` be prime and
+`4 ≤ k ≤ p`. There are an exponent `A ≥ 1` (that of Milićević's quasipolynomial `U^{k-1}` inverse
+theorem, now proved) and `C, c > 0` with `r_{p,k}(n) ≤ C exp[-c (log log log n)^{1/A}]` for all
+sufficiently large `n`. -/
+theorem restricted_kap_bound_quasipoly_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)
+    (hkp : k ≤ p) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+      restrictedAPDensity p k n ≤
+        C * Real.exp (-(c * Real.log (Real.log (Real.log (n : ℝ))) ^ (1 / A))) :=
+  by exact RestrictedAP.Proof.restricted_kap_bound_quasipoly_unconditional
+
+/-- **Sharper four-term bound, unconditional** (table row 3; Remark 7.2, lines 2203-2205). There
+is an absolute `B₀ > 0` (from the polynomial `U^3` inverse theorem of Gowers–Green–Manners–Tao,
+now proved, with exponent `B = B₀ p³`) such that for every prime `p ≥ 5`,
+`r_{p,4}(n) ≤ C_p (log log n)^{-1/(31 + 4 B₀ p³)}` for all sufficiently large `n`. -/
+theorem restricted_four_ap_bound_polynomial_unconditional :
+    ∃ B₀ : ℝ, 0 < B₀ ∧ ∀ (p : ℕ) [Fact p.Prime], 4 ≤ p →
+      ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
+        restrictedAPDensity p 4 n ≤
+          C * Real.log (Real.log (n : ℝ)) ^ (-1 / (31 + 4 * (B₀ * (p : ℝ) ^ 3))) :=
+  by exact RestrictedAP.Proof.restricted_four_ap_bound_polynomial_unconditional
+
+/-- **Fixed-height bound, unconditional** (table row 4; Remark 7.2, lines 2206-2210). Let `p` be
+prime, `4 ≤ k ≤ p` and `h ≥ 1`. There are `C` and `c > 0` with `r_{p,k}(n) ≤ C (log^{(h+2)} n)^{-c}`
+for all sufficiently large `n`. (It follows from the unconditional Theorem 1.2; the tower inverse
+theorem of Gowers–Milićević is not needed.) -/
+theorem restricted_kap_bound_tower_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)
+    (hkp : k ≤ p) (h : ℕ) (hh : 1 ≤ h) :
+    ∃ C c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+      restrictedAPDensity p k n ≤ C * (Real.log^[h + 2] (n : ℝ)) ^ (-c) :=
+  by exact RestrictedAP.Proof.restricted_kap_bound_tower_unconditional
 
 end RestrictedAP

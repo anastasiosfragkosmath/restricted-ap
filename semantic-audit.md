@@ -1,8 +1,9 @@
 # Semantic correspondence with the article
 
 This file records how the Lean statements correspond to the results of *Quantitative bounds for
-restricted $`k`$-term progressions* ([`sources/restricted_kap_bounds.tex`](sources/restricted_kap_bounds.tex);
-line numbers below refer to that file). Every statement and definition listed here is in
+restricted $`k`$-term progressions* (Burgin, Fragkos, Kruzel, Lacey and Stokolosa, manuscript of
+December 3, 2026, not included in this repository; line numbers below refer to its LaTeX source,
+SHA-256 `567eda51ec60a06aa6e36e464204bfa9df055414f91417ebc43dc4e644300810`). Every statement and definition listed here is in
 [`RestrictedAP/Frozen/`](RestrictedAP/Frozen) in the exact form the author approved before any proof
 used it (the theorems one per file, the definitions together in `Definitions.lean`), and is restated
 verbatim in [`Challenge.lean`](Challenge.lean) (the theorems also in
@@ -17,6 +18,9 @@ verbatim in [`Challenge.lean`](Challenge.lean) (the theorems also in
 | Theorem 1.2 (`thm:main-general`, lines 112-123) | `RestrictedAP.restricted_kap_bound_quasipoly` | `p` prime, `4 ≤ k ≤ p`, `1 ≤ A`, any real `C₀`, and `hinv : HasInverseBound p (k-1) (t ↦ exp(-(C₀ (log(2/t))^A)))`, the inverse theorem of lines 1968-1975; `∃ C c, 0 < C ∧ 0 < c ∧` eventually `r_{p,k}(n) ≤ C exp(-(c (log log log n)^(1/A)))`. |
 | Results table, `k = 4` row (lines 148, 2203-2205) | `RestrictedAP.restricted_four_ap_bound_polynomial` | `p` prime, `4 ≤ p`, `0 < c`, `0 ≤ B`, `hinv : HasInverseBound p 3 (t ↦ c min(t,1/2)^B)` (the Gowers–Green–Manners–Tao bound in the form of lines 1958-1963); `∃ C,` eventually `r_{p,4}(n) ≤ C (log log n)^(-1/(31+4B))`. |
 | Results table, fixed-height row (lines 149, 2206-2210) | `RestrictedAP.restricted_kap_bound_tower` | `p` prime, `4 ≤ k ≤ p`, `1 ≤ h`, any real `C₀`, `hinv : HasInverseBound p (k-1) (t ↦ (exp^[h](C₀ t^(-C₀)))⁻¹)` (lines 2129-2144); `∃ C c, 0 < c ∧` eventually `r_{p,k}(n) ≤ C (log^[h+2] n)^(-c)`. |
+| Theorem 1.2 without `hinv` (lines 112-123; the inverse theorem of lines 1968-1975 proved) | `RestrictedAP.restricted_kap_bound_quasipoly_unconditional` | `p` prime, `4 ≤ k ≤ p`; `∃ A, 1 ≤ A ∧ ∃ C c, 0 < C ∧ 0 < c ∧` eventually `r_{p,k}(n) ≤ C exp(-(c (log log log n)^(1/A)))`. `A` is the exponent of the inverse theorem; `hinv` is discharged by `RestrictedAPInverse.uk_inverse_quasipoly` (Milićević, Theorem 2) for `U^{k-1}`. |
+| Results table, `k = 4` row, without `hinv` (lines 148, 1951-1963, 2203-2205) | `RestrictedAP.restricted_four_ap_bound_polynomial_unconditional` | `∃ B₀, 0 < B₀ ∧ ∀ p` prime, `4 ≤ p → ∃ C,` eventually `r_{p,4}(n) ≤ C (log log n)^(-1/(31+4 B₀ p³))`: the exponent `B_p = B₀ p³ = O(p³)` of lines 1955-1956, with `B₀` absolute. `hinv` is discharged by `RestrictedAPInverse.u3_inverse_odd` (Gowers–Green–Manners–Tao, Corollary 1.2). |
+| Results table, fixed-height row, without `hinv` (lines 149, 2206-2210) | `RestrictedAP.restricted_kap_bound_tower_unconditional` | `p` prime, `4 ≤ k ≤ p`, `1 ≤ h`; `∃ C c, 0 < c ∧` eventually `r_{p,k}(n) ≤ C (log^[h+2] n)^(-c)`, for every fixed height `h`. Derived from the unconditional Theorem 1.2 bound (`RestrictedAP.tower_of_quasipoly`); no tower inverse theorem is used. |
 | Theorem 3.1 (`thm:general-local-cube`, lines 605-615) | `RestrictedAP.local_cube_inequality` | `p` prime, `3 ≤ k ≤ p`, every `n`, every index `i`, every 1-bounded tuple `f`; `‖Λ_{k,n}(f)‖^(2^(k-1)) ≤ faceGowersMass p n (k-1) θ_{p,k} (f i)`. The empty face and `p = k` are included. |
 | Theorem 4.5 (`thm:partition`, lines 1224-1248) | `RestrictedAP.polynomial_constant_partition` | `p` prime, `1 ≤ R`, `1 ≤ d`; `1/(8(pR)²) < c_{p,R,d}` and, for `n ≥ N_{p,R,d}` and formal polynomials `P_1, …, P_R` of total degree `≤ d`, a partition of `𝔽_p^n` into affine combinatorial subspaces of dimension `≥ c_{p,R,d} n^(1/d!)` on each of which every `P_ℓ` is constant. |
 | Proposition 8.2 (`prop:small-alphabet-obstruction`, lines 2280-2303) | `RestrictedAP.small_alphabet_obstruction` | `p` prime, `3 ≤ k ≤ p`, `D ⊆ 𝔽_p` nonempty with `|D| < k`; the three printed claims: a nontrivial integer embedding; for every `r ≥ 2`, `θ ∈ (0,1]` unit-modulus inputs with correlation 1 and face mass tending to 0; and the failure of every analogue of the local cube inequality with any positive power. |
@@ -52,6 +56,11 @@ all sufficiently large `n`" is `∀ᶠ n in atTop`.
   `0 < t ≤ 1`, has correlation at least `I(t)` with `e_p(-P)` for a polynomial `P` over `𝔽_p` of
   total degree at most `s-1`. Monotonicity and `I(t) ≤ t`, which the paper's consumers assume, are
   not part of the definition; `I(t) ≤ t` on `(0,1)` is a consequence (`RestrictedAP.HasInverseBound.le_self`).
+- **Definitions of the inverse-theorem library.** The library `RestrictedAPInverse` states its inverse
+  theorems with its own copies of `ep`, `gowersCubeAvg` and `gowersNorm`, whose bodies are the same
+  text; `RestrictedAP.ep_eq_inverse` and `RestrictedAP.gowersNorm_eq_inverse` hold by `rfl`.
+  `RestrictedAP.hinv_kap` and `RestrictedAP.hinv_four` turn its two theorems into the hypotheses
+  `hinv` of the conditional Theorem 1.2 (at `s = k - 1`) and of the `k = 4` row.
 - **Affine combinatorial subspaces.** Definition 4.1 is encoded by the predicate
   `IsCombDirections v` (each `v_j ∈ {0,1}^n` nonzero, disjoint supports) and the map
   `affineCombMap a v t = a + Σ t_j v_j`. A partition is a family of such maps, indexed by a type,
@@ -76,14 +85,18 @@ all sufficiently large `n`" is `∀ᶠ n in atTop`.
 | Propositions 6.1, 6.2 | `iteration_loglog_bound`, `iteration_log_bound`, `refined_loglog_bound`, `refined_log_bound` (`Iteration/`), for an abstract set of achievable (dimension, density) pairs |
 | Propositions 6.3, 6.5, 6.6 | `polynomial_density_bound_of_kappa_eq_one`, `polynomial_density_bound_of_kappa_lt_one`, `quasipolynomial_density_bound_of_kappa_lt_one`, `tower_density_bound_of_kappa_lt_one` (`Conversion/`) |
 | Proofs of Theorems 1.1, 1.2 and Remark 7.2 | `iterationHyp_of_increment`, `partitionHyp_of_partition` and the regime lemmas (`Assembly/`) |
+| The unconditional versions | `hasInverseBound_of_quasipoly`, `hasInverseBound_three_of_u3`, `hinv_kap`, `hinv_four` (`Unconditional/Glue.lean`); `tower_of_quasipoly`, `log_iterate_add_two_le` (`Unconditional/TowerCompare.lean`) |
 
 Paths are relative to [`RestrictedAP/`](RestrictedAP); all names are in the namespace `RestrictedAP`.
 
 ## Verification boundary
 
-- The three external inverse theorems are hypotheses of the corresponding Lean theorems, as in the
-  paper, which uses them only through their stated conclusions (lines 125-135). Their proofs are
-  not checked here. Theorem 1.1, Theorem 3.1, Theorem 4.5 and Proposition 8.2 use no external input.
+- The three external inverse theorems are hypotheses of the conditional Lean theorems, as in the
+  paper, which uses them only through their stated conclusions (lines 125-135). The unconditional
+  versions use Milićević's Theorem 2 and Gowers–Green–Manners–Tao's Corollary 1.2 as proved in the
+  library `RestrictedAPInverse` of this repository (which builds on the formalization of Marton's
+  conjecture for bounded torsion in PFR); every build of this repository checks their proofs. The Gowers–Milićević theorem is used by no unconditional theorem.
+  Theorem 1.1, Theorem 3.1, Theorem 4.5 and Proposition 8.2 use no external input.
 - The paper calls its constants effective; the Lean statements assert their existence only.
 - The checks run locally, including a local Comparator run with NanoDa, are listed in the
   [verification report](verification-report.md). No registry verification is claimed.

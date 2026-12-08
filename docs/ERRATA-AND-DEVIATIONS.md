@@ -7,18 +7,22 @@ supplied here for steps the paper uses without proof. Following a conservative p
 as an erratum only when a printed assertion is false; a missing argument for a true step is listed
 as a deviation. Entries are counted, not occurrences.
 
-The source is the manuscript [`sources/restricted_kap_bounds.tex`](../sources/restricted_kap_bounds.tex)
-(December 3, 2026). Locations are given by its LaTeX labels and line numbers.
+The source is the manuscript of Burgin, Fragkos, Kruzel, Lacey and Stokolosa, version of December 3,
+2026, which is not included in this repository. Locations are given by the LaTeX labels and line
+numbers of its LaTeX source, SHA-256 `567eda51ec60a06aa6e36e464204bfa9df055414f91417ebc43dc4e644300810`.
 
-No erratum affects the main results. The seven compared theorems (`RestrictedAP.restricted_three_ap_bound`,
+No erratum affects the main results. The ten compared theorems (`RestrictedAP.restricted_three_ap_bound`,
 `RestrictedAP.restricted_kap_bound_quasipoly`, `RestrictedAP.restricted_four_ap_bound_polynomial`,
 `RestrictedAP.restricted_kap_bound_tower`, `RestrictedAP.local_cube_inequality`,
-`RestrictedAP.polynomial_constant_partition`, `RestrictedAP.small_alphabet_obstruction`) depend only
-on `propext`, `Classical.choice` and `Quot.sound`.
+`RestrictedAP.polynomial_constant_partition`, `RestrictedAP.small_alphabet_obstruction`, and the
+unconditional versions `RestrictedAP.restricted_kap_bound_quasipoly_unconditional`,
+`RestrictedAP.restricted_four_ap_bound_polynomial_unconditional`,
+`RestrictedAP.restricted_kap_bound_tower_unconditional`) depend only on `propext`,
+`Classical.choice` and `Quot.sound`.
 
 | Source | Errata | Deviations |
 |---|---|---|
-| *Quantitative bounds for restricted $`k`$-term progressions* | 0 | 12 |
+| *Quantitative bounds for restricted $`k`$-term progressions* | 0 | 13 |
 
 ## Quantitative bounds for restricted $`k`$-term progressions
 
@@ -42,6 +46,7 @@ None.
 | 10 | Section 1, definition of $`r_{p,k}(n)`$; Propositions 6.3, 6.5, 6.6 | proof supplement | none (internal) |
 | 11 | eq. (parameters); Lemmas 2.2, 2.3, 2.6 | proof supplement | none (internal) |
 | 12 | Proposition 8.2 | interpretation | `small_alphabet_obstruction` |
+| 13 | Theorem 1.2; Remark 7.2 | scope | `restricted_kap_bound_quasipoly_unconditional`, `restricted_four_ap_bound_polynomial_unconditional`, `restricted_kap_bound_tower_unconditional` |
 
 1. **Theorems 1.1 and 1.2 (`thm:main-k3`, `thm:main-general`), lines 104-123.** Scope. The paper
    calls the constants effective. The Lean statements assert only that the constants exist;
@@ -51,7 +56,8 @@ None.
    inverse theorems of other papers (Milićević, Theorem 2, lines 1968-1975; Gowers–Green–Manners–Tao,
    Corollary 1.2, lines 1951-1963; Gowers–Milićević, Theorem 8, lines 2129-2144), which the paper
    uses only through their conclusions (lines 125-135). Each is an explicit hypothesis `hinv` of the
-   Lean theorem; none is proved here and none is assumed as an axiom. Theorem 1.2's constant
+   conditional Lean theorem, and none is assumed as an axiom (the unconditional versions of
+   deviation 13 use the formalizations of the first two in the library `RestrictedAPInverse`). Theorem 1.2's constant
    `C_{p,s}` of the inverse theorem is any real number in the hypothesis (enlarging it only weakens
    the hypothesis). The alternative routes of the proof of Theorem 1.2 for `k = 5` (through
    Lemma 7.1) and `k = 4` (lines 2188-2199) are not formalized: the Lean theorem takes the general
@@ -144,6 +150,19 @@ None.
     Comparisons with a multiplicative constant are also excluded, by the second conjunct
     (correlation `1` for every `n`, face mass tending to `0`). No other effect on the statement.
 
+13. **Theorem 1.2 and Remark 7.2 without the inverse hypotheses.** Scope. Three further theorems
+   state these bounds without the hypothesis `hinv`. The inverse theorems they need are proved in
+   the library `RestrictedAPInverse` of this repository: Milićević, Theorem 2, as
+   `RestrictedAPInverse.uk_inverse_quasipoly`, and Gowers–Green–Manners–Tao, Corollary 1.2, as
+   `RestrictedAPInverse.u3_inverse_odd`. In `restricted_kap_bound_quasipoly_unconditional` the
+   exponent `A ≥ 1` is existentially quantified, since the paper's `A` is the unspecified exponent
+   of Milićević's theorem. In `restricted_four_ap_bound_polynomial_unconditional` the exponent is
+   `B_p = B₀ p³` for one absolute `B₀ > 0` chosen before `p`, the form `B_p = O(p³)` of
+   lines 1951-1957. `restricted_kap_bound_tower_unconditional` states the fallback bound for every
+   fixed height `h ≥ 1` (Remark 7.2 uses the height `h_{k-1}` of the Gowers–Milićević theorem) and
+   is derived from the unconditional Theorem 1.2 bound, which is eventually stronger; the
+   Gowers–Milićević theorem is not used. The conditional theorems are unchanged.
+
 ## Differences in the proof route
 
 - Corollary 3.5 is not formalized as a separate statement: Proposition 5.1 repeats its averaging
@@ -165,9 +184,16 @@ formalized; no compared theorem depends on them.
 
 ## Sources used only as references
 
+Gowers–Milićević, arXiv:2002.11667v4, Theorem 8, and Milićević, arXiv:2410.08966v2 (only for the
+unformalized `k = 5` route). Theorem 8 enters only through the hypothesis `hinv` of
+`restricted_kap_bound_tower`, in the form printed in the paper (lines 2129-2144); it is not
+formalized, and its statement was not compared with the preprint.
+
 Gowers–Green–Manners–Tao, *Marton's conjecture in abelian groups with bounded torsion*
-(arXiv:2404.02244v2), Corollary 1.2; Milićević, arXiv:2609.33733v2, Theorem 2; Gowers–Milićević,
-arXiv:2002.11667v4, Theorem 8; and Milićević, arXiv:2410.08966v2 (only for the unformalized `k = 5`
-route). They enter only through the hypotheses `hinv`, in the forms printed in the paper (lines
-1951-1963, 1968-1975, 2129-2144). They are not formalized here, and their statements were not
-compared with the preprints.
+(arXiv:2404.02244v2), Corollary 1.2, and Milićević, arXiv:2609.33733v2, Theorem 2, enter the
+conditional theorems only through `hinv`, in the forms printed in the paper (lines 1951-1963,
+1968-1975). They are formalized, against the pinned preprints, in the library `RestrictedAPInverse` of this
+repository, and the unconditional theorems of deviation 13 use those formalizations. This record
+covers the paper only: departures of `RestrictedAPInverse` from its sources are described in the
+comments at the declarations concerned, and possible errors noticed in those sources have not yet
+been independently verified, so none is listed here.

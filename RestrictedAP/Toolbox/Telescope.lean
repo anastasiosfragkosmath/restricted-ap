@@ -21,7 +21,7 @@ variable {R V W : Type*} [Semiring R] [AddCommMonoid V] [AddCommGroup W] [Module
 /-- **Lemma 2.11 (telescoping).** If `f = g + h` and `Λ` is `k`-linear then
 `Λ(f,…,f) - Λ(h,…,h) = ∑_{i<k} Λ(f,…,f, g, h,…,h)` with `i` copies of `f` before `g`
 and `k-1-i` copies of `h` after it. -/
-theorem multilinear_telescope {k : ℕ} (Λ : MultilinearMap R (fun _ : Fin k => V) W) {f g h : V}
+theorem multilinear_telescope {k : ℕ} (Λ : MultilinearMap (RingHom.id R) (fun _ : Fin k => V) W) {f g h : V}
     (hfgh : f = g + h) :
     Λ (fun _ => f) - Λ (fun _ => h) =
       ∑ i : Fin k, Λ (fun j => if j < i then f else if j = i then g else h) := by

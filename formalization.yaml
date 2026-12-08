@@ -8,12 +8,14 @@ project:
     3 <= k <= p) containing no progression x, x+d, ..., x+(k-1)d whose direction d is a nonzero
     vector with every coordinate in {0, 1, ..., k-1}. The formalized results are the bound
     r_{p,3}(n) <= C_p (log n)^{-1/17}; the bound r_{p,k}(n) <= C exp[-c (log log log n)^{1/A}] for
-    4 <= k <= p, conditional on a quasipolynomial U^{k-1} inverse theorem with exponent A; the
-    k = 4 bound C (log log n)^{-1/(31+4B)} and the fixed-height tower bound, conditional on the
-    corresponding inverse theorems; the local cube inequality; the simultaneous polynomial-constant
-    partition into affine combinatorial subspaces with the paper's explicit constants; and the
-    obstruction for step alphabets with fewer than k elements. The external inverse theorems enter
-    only as explicit hypotheses of the conditional statements.
+    4 <= k <= p, the k = 4 bound C (log log n)^{-1/(31+4B)} and the fixed-height tower bound, each
+    in a conditional form (the external inverse theorem is an explicit hypothesis) and in an
+    unconditional form; the local cube inequality; the simultaneous polynomial-constant partition
+    into affine combinatorial subspaces with the paper's explicit constants; and the obstruction
+    for step alphabets with fewer than k elements. The external inverse theorems (Milicevic's
+    quasipolynomial U^k inverse theorem and the Gowers-Green-Manners-Tao U^3 inverse theorem over
+    F_p) are proved in the second library of this repository, RestrictedAPInverse, on which the
+    three unconditional theorems depend; the conditional versions remain unchanged.
   authors:
     - "Anastasios Fragkos"
   responsible_maintainers:
@@ -35,21 +37,23 @@ sources:
     location: "Theorems 1.1, 1.2, 3.1 and 4.5, Remark 7.2 and Proposition 8.2"
     relationship: "formalizes"
     note: >-
-      The manuscript (December 3, 2026), included as sources/restricted_kap_bounds.tex
+      Manuscript, version of December 3, 2026; not included in this repository. Line numbers in
+      the Lean files, semantic-audit.md and docs/ERRATA-AND-DEVIATIONS.md refer to its LaTeX source
       (SHA-256 567eda51ec60a06aa6e36e464204bfa9df055414f91417ebc43dc4e644300810).
-      Line numbers in the Lean files, semantic-audit.md and docs/ERRATA-AND-DEVIATIONS.md refer to
-      this file.
     author_endorsement: "participated"
   - title: "A quasipolynomial inverse theorem for the U^k(F_p^n) norm in the high characteristic"
     authors:
       - "Luka Milićević"
     id: "https://arxiv.org/abs/2609.33733v2"
     type: "paper"
-    location: "Theorem 2"
-    relationship: "background"
+    location: "Theorem 2 (with Theorem 4)"
+    relationship: "formalizes"
     note: >-
-      Used by Theorem 1.2 only through its conclusion, which is the explicit hypothesis hinv of
-      RestrictedAP.restricted_kap_bound_quasipoly; not formalized here.
+      Version 2 (Nov 1, 2026). Formalized in the library RestrictedAPInverse of this repository
+      (RestrictedAPInverse.uk_inverse_quasipoly, deduced from Theorem 4,
+      RestrictedAPInverse.Mil26.strFmult), together with the results of other papers its proof
+      uses; RestrictedAP.restricted_kap_bound_quasipoly_unconditional uses it. The conditional
+      Theorem 1.2 takes its conclusion as the explicit hypothesis hinv.
     author_endorsement: "not-contacted"
   - title: "Marton's conjecture in abelian groups with bounded torsion"
     authors:
@@ -59,11 +63,13 @@ sources:
       - "Terence Tao"
     id: "https://arxiv.org/abs/2404.02244v2"
     type: "paper"
-    location: "Corollary 1.2"
-    relationship: "background"
+    location: "Corollary 1.2 and Appendix C (Theorem 1.1 is used as PFR's torsion_PFR)"
+    relationship: "formalizes"
     note: >-
-      Used by the k = 4 row only through its conclusion, which is the explicit hypothesis hinv of
-      RestrictedAP.restricted_four_ap_bound_polynomial; not formalized here.
+      Version 2 (May 20, 2024). Formalized in the library RestrictedAPInverse of this repository
+      (RestrictedAPInverse.u3_inverse_odd), with the results of Green-Tao that its Appendix C uses;
+      RestrictedAP.restricted_four_ap_bound_polynomial_unconditional uses it. The conditional k = 4
+      row takes its conclusion as the explicit hypothesis hinv.
     author_endorsement: "not-contacted"
   - title: "An inverse theorem for Freiman multi-homomorphisms"
     authors:
@@ -71,12 +77,67 @@ sources:
       - "Luka Milićević"
     id: "https://arxiv.org/abs/2002.11667v4"
     type: "paper"
-    location: "Theorem 8"
+    location: "Theorem 8; Section 12.3"
     relationship: "background"
     note: >-
-      Used by the fixed-height row only through its conclusion, which is the explicit hypothesis
-      hinv of RestrictedAP.restricted_kap_bound_tower; not formalized here.
+      Theorem 8 is not formalized. Section 12.3 (the deduction of Milicevic's Theorem 2 from its
+      Theorem 4) and the structure theorem for Freiman multihomomorphisms are formalized in
+      RestrictedAPInverse. The conditional fixed-height row uses it through its conclusion, the
+      explicit hypothesis hinv of RestrictedAP.restricted_kap_bound_tower. The unconditional
+      version RestrictedAP.restricted_kap_bound_tower_unconditional does not use it: it is derived
+      from the unconditional Theorem 1.2 bound.
     author_endorsement: "not-contacted"
+  - title: An inverse theorem for the Gowers U^3(G) norm
+    authors:
+    - Ben Green
+    - Terence Tao
+    id: https://arxiv.org/abs/math/0503014v4
+    type: paper
+    location: Proc. Edinb. Math. Soc. 51 (2008) 73-153
+    relationship: background
+    note: >-
+      arXiv version 4 (Dec 7, 2023). Results on which Appendix C of the Gowers-Green-Manners-Tao
+      paper relies, adapted to F_p^n for odd p and formalized in RestrictedAPInverse.
+    author_endorsement: not-contacted
+  - title: Polynomial bound for partition rank in terms of analytic rank
+    authors:
+    - Luka Milićević
+    id: https://arxiv.org/abs/1902.09830v2
+    type: paper
+    location: GAFA 2019
+    relationship: background
+    note: Formalized in RestrictedAPInverse, source of the partition-rank route (RestrictedAPInverse.LukaRank.strongInvThm).
+    author_endorsement: not-contacted
+  - title: A note on extensions of multilinear maps defined on multilinear varieties
+    authors:
+    - W. T. Gowers
+    - Luka Milićević
+    id: https://arxiv.org/abs/1906.04807v1
+    type: paper
+    location: Proc. Edinb. Math. Soc. 2021
+    relationship: background
+    note: Formalized in RestrictedAPInverse, source of RestrictedAPInverse.MLExt.mainThm and RestrictedAPInverse.MLExt.qrExtension.
+    author_endorsement: not-contacted
+  - title: Roth's theorem for four variables and additive structures in sums of sparse sets
+    authors:
+    - Tomasz Schoen
+    - Olof Sisask
+    id: https://arxiv.org/abs/1408.2568v1
+    type: paper
+    location: Forum Math. Sigma 2016
+    relationship: background
+    note: Formalized in RestrictedAPInverse, source of the robust Bogolyubov-Ruzsa input of Milićević's proof (RestrictedAPInverse.Mil26.rbrlemma).
+    author_endorsement: not-contacted
+  - title: A probabilistic technique for finding almost-periods of convolutions
+    authors:
+    - Ernie Croot
+    - Olof Sisask
+    id: https://arxiv.org/abs/1003.2978v2
+    type: paper
+    location: GAFA 2010 (arXiv v2, Sep 14, 2010)
+    relationship: background
+    note: Formalized in RestrictedAPInverse; supplies the L^p almost-periodicity theorem that the Schoen-Sisask paper cites without proof.
+    author_endorsement: not-contacted
 
 classification:
   arxiv: ["math.CO", "math.NT"]
@@ -106,17 +167,19 @@ automation:
         as hypotheses, decided the questions of interpretation, and maintains the repository.
   notes: >-
     Agent-written proofs count only after Lean checking, an independent audit of their proof
-    assembly and a kernel replay. Challenge.lean contains seven statement-only placeholders (one
+    assembly and a kernel replay. Challenge.lean contains ten statement-only placeholders (one
     per compared theorem); Solution.lean and the library contain none, and no custom axiom.
 
 status:
   scope: >-
-    Comparator is configured for the seven main results, stated in Challenge.lean with the
-    definitions they use (Mathlib imports only) and proved in Solution.lean, which states them
-    under the same names with the same statements. The seven sorry placeholders of Challenge.lean
-    are the Comparator holes; no other Lean file of the repository contains sorry or a custom axiom
-    outside comments. Three of the seven results are conditional on external inverse theorems,
-    which are explicit hypotheses. See verification-report.md.
+    Comparator is configured for the ten main results (the seven original theorems and the three
+    unconditional versions), stated in Challenge.lean with the definitions they use (Mathlib
+    imports only) and proved in Solution.lean, which states them under the same names with the
+    same statements. The ten sorry placeholders of Challenge.lean are the Comparator holes; no
+    other Lean file of this repository contains sorry or a custom axiom outside comments. Three of
+    the original results are conditional on external inverse theorems, which are explicit
+    hypotheses; their unconditional versions use the library RestrictedAPInverse of this
+    repository. See verification-report.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -152,6 +215,21 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "RestrictedAP.small_alphabet_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.restricted_kap_bound_quasipoly_unconditional"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.restricted_four_ap_bound_polynomial_unconditional"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedAP.restricted_kap_bound_tower_unconditional"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -206,14 +284,33 @@ alignment:
       module: "Solution.lean"
       status: "proved"
       note: "Standard axioms only; proof assembly independently audited; accepted by a local lake comparator run (Lean kernel and NanoDa)."
+    - source: "Theorem 1.2 (thm:main-general), unconditional, using Milićević, Theorem 2 as formalized in RestrictedAPInverse"
+      lean: "RestrictedAP.restricted_kap_bound_quasipoly_unconditional"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Exponent A is existentially quantified (that of the inverse theorem); depends on the library RestrictedAPInverse of this repository."
+    - source: "Remark 7.2, k = 4 row, unconditional, using Gowers–Green–Manners–Tao, Corollary 1.2 as formalized in RestrictedAPInverse"
+      lean: "RestrictedAP.restricted_four_ap_bound_polynomial_unconditional"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Exponent B = B0 p^3 for an absolute B0 > 0; depends on the library RestrictedAPInverse of this repository."
+    - source: "Remark 7.2, fixed-height row, unconditional"
+      lean: "RestrictedAP.restricted_kap_bound_tower_unconditional"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Derived from the unconditional Theorem 1.2 bound; the Gowers–Milićević tower inverse theorem is not used."
 
 fidelity:
   divergences: >-
     The paper's constants are called effective; the Lean statements assert only their existence.
     The external inverse theorems of Theorem 1.2 and of the two further table rows are explicit
-    hypotheses (HasInverseBound) rather than proved results. Definition 4.1 is encoded as a
+    hypotheses (HasInverseBound) of the conditional theorems; the three unconditional theorems
+    discharge them with the library RestrictedAPInverse of this repository (the tower row without the
+    Gowers-Milicevic theorem). The unconditional k = 4 row asserts an absolute B0 > 0 with exponent
+    B = B0 p^3, and the unconditional Theorem 1.2 asserts the existence of the exponent A.
+    Definition 4.1 is encoded as a
     predicate on the direction vectors and the affine map. Every difference from the paper is
-    recorded in docs/ERRATA-AND-DEVIATIONS.md (no errata; twelve deviations).
+    recorded in docs/ERRATA-AND-DEVIATIONS.md (no errata; thirteen deviations).
 
 acknowledgements: >-
   The project uses Lean, Mathlib, Comparator and NanoDa. The workflow (frozen, author-approved

@@ -2,7 +2,9 @@
 
 A Lean 4 + Mathlib formalization of the main results of Alex Burgin, Anastasios Fragkos, David
 Kruzel, Michael Lacey and Amelia Stokolosa, *Quantitative bounds for restricted $`k`$-term
-progressions* ([`sources/restricted_kap_bounds.tex`](sources/restricted_kap_bounds.tex)).
+progressions*, manuscript, version of December 3, 2026. The manuscript is not included in this
+repository. Line numbers cited in the Lean files and the documentation refer to its LaTeX source,
+whose SHA-256 is `567eda51ec60a06aa6e36e464204bfa9df055414f91417ebc43dc4e644300810`.
 
 ## Main results
 
@@ -79,19 +81,43 @@ the local cube inequality holds.
 
 Theorem 1.1 uses no external input: its inverse theorem, the elementary Fourier inverse for the
 $`U^2`$ norm, is proved here. Theorem 1.2 and the two table rows depend on inverse theorems proved
-in other papers (Milićević; Gowers–Green–Manners–Tao; Gowers–Milićević). As in the paper, these
-enter only through their conclusions: each is an explicit hypothesis `hinv` of the corresponding
-Lean theorem. None is proved here, and none is assumed as an axiom.
+in other papers (Milićević; Gowers–Green–Manners–Tao; Gowers–Milićević). In the three conditional
+Lean theorems above, as in the paper, these enter only through their conclusions: each is an
+explicit hypothesis `hinv` of the Lean theorem, and none is assumed as an axiom.
+
+**Unconditional versions.** The three bounds are also proved without hypotheses, as three further
+Lean theorems; the conditional versions remain in the library unchanged.
+
+- `RestrictedAP.restricted_kap_bound_quasipoly_unconditional`: for a prime $`p`$ and
+  $`4 \le k \le p`$ there are $`A \ge 1`$ and $`C, c \gt 0`$ with
+  $`r_{p,k}(n) \le C \exp[-c\,(\log\log\log n)^{1/A}]`$ for all sufficiently large $`n`$. The
+  exponent $`A`$ is that of Milićević's quasipolynomial $`U^{k-1}`$ inverse theorem.
+- `RestrictedAP.restricted_four_ap_bound_polynomial_unconditional`: there is an absolute
+  $`B_0 \gt 0`$ such that for every prime $`p \ge 5`$ there is a constant $`C`$ with
+  $`r_{p,4}(n) \le C\,(\log\log n)^{-1/(31+4B_0p^3)}`$ for all sufficiently large $`n`$. This uses
+  the $`U^3`$ inverse theorem of Gowers–Green–Manners–Tao over $`\mathbb{F}_p`$, with exponent
+  $`B = B_0 p^3`$.
+- `RestrictedAP.restricted_kap_bound_tower_unconditional`: for a prime $`p`$,
+  $`4 \le k \le p`$ and $`h \ge 1`$ there are constants $`C`$ and $`c \gt 0`$ with
+  $`r_{p,k}(n) \le C\,(\log^{(h+2)} n)^{-c}`$ for all sufficiently large $`n`$. It is derived from
+  the unconditional Theorem 1.2 bound, so the Gowers–Milićević tower inverse theorem is not needed.
+
+The inverse theorems behind the first two are proved in the library `RestrictedAPInverse` of this
+repository (Milićević's Theorem 2 as `RestrictedAPInverse.uk_inverse_quasipoly` and
+Gowers–Green–Manners–Tao's Corollary 1.2 as `RestrictedAPInverse.u3_inverse_odd`); see
+[The inverse-theorem library](#the-inverse-theorem-library).
+All three unconditional theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 `lake build` compiles the formalization with the pinned toolchain. The source-policy checks
 prohibit placeholders and proof-bypass mechanisms in every Lean file of the repository, except the
-seven intentional placeholders of `Challenge.lean`. The explicit axiom audit reports only Lean's
+ten intentional placeholders of `Challenge.lean`. The explicit axiom audit reports only Lean's
 standard axioms `propext`, `Classical.choice` and `Quot.sound` for the audited declarations.
 
-The seven results are configured for Comparator ([`comparator.json`](comparator.json)), which
-compares the statements in [`Challenge.lean`](Challenge.lean) with the proofs made available through
+The seven original results and the three unconditional theorems are configured for Comparator
+([`comparator.json`](comparator.json)), which compares the statements in
+[`Challenge.lean`](Challenge.lean) with the proofs made available through
 [`Solution.lean`](Solution.lean). `Challenge.lean` is a statement specification that imports
-Mathlib only and has seven intentional placeholders.
+Mathlib only and has ten intentional placeholders.
 
 This repository reports local Lean verification: the included proofs are checked by Lean's kernel
 with the pinned toolchain. The [verification report](verification-report.md) records the scope and
@@ -100,7 +126,7 @@ reproducible evidence for that claim, and on which commit the checks were run.
 ## Main Lean declarations
 
 The review-facing statements, with the definitions they use, are in
-[`Challenge.lean`](Challenge.lean). The seven compared theorems are:
+[`Challenge.lean`](Challenge.lean). The seven original compared theorems are:
 
 - `RestrictedAP.restricted_three_ap_bound` (Theorem 1.1, `thm:main-k3`)
 - `RestrictedAP.restricted_kap_bound_quasipoly` (Theorem 1.2, `thm:main-general`)
@@ -109,6 +135,10 @@ The review-facing statements, with the definitions they use, are in
 - `RestrictedAP.local_cube_inequality` (Theorem 3.1, `thm:general-local-cube`)
 - `RestrictedAP.polynomial_constant_partition` (Theorem 4.5, `thm:partition`)
 - `RestrictedAP.small_alphabet_obstruction` (Proposition 8.2, `prop:small-alphabet-obstruction`)
+
+and the three unconditional theorems `RestrictedAP.restricted_kap_bound_quasipoly_unconditional`,
+`RestrictedAP.restricted_four_ap_bound_polynomial_unconditional` and
+`RestrictedAP.restricted_kap_bound_tower_unconditional`, stated after the seven in `Challenge.lean`.
 
 The two headline bounds read:
 
@@ -127,7 +157,32 @@ theorem restricted_kap_bound_quasipoly (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 
         C * Real.exp (-(c * Real.log (Real.log (Real.log (n : ℝ))) ^ (1 / A)))
 ```
 
-`Solution.lean` states the seven theorems with the same statements and proves each by its proof in
+and the three unconditional bounds read:
+
+```lean
+theorem restricted_kap_bound_quasipoly_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)
+    (hkp : k ≤ p) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+      restrictedAPDensity p k n ≤
+        C * Real.exp (-(c * Real.log (Real.log (Real.log (n : ℝ))) ^ (1 / A)))
+```
+
+```lean
+theorem restricted_four_ap_bound_polynomial_unconditional :
+    ∃ B₀ : ℝ, 0 < B₀ ∧ ∀ (p : ℕ) [Fact p.Prime], 4 ≤ p →
+      ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
+        restrictedAPDensity p 4 n ≤
+          C * Real.log (Real.log (n : ℝ)) ^ (-1 / (31 + 4 * (B₀ * (p : ℝ) ^ 3)))
+```
+
+```lean
+theorem restricted_kap_bound_tower_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)
+    (hkp : k ≤ p) (h : ℕ) (hh : 1 ≤ h) :
+    ∃ C c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+      restrictedAPDensity p k n ≤ C * (Real.log^[h + 2] (n : ℝ)) ^ (-c)
+```
+
+`Solution.lean` states the ten theorems with the same statements and proves each by its proof in
 [`RestrictedAP/Proof/`](RestrictedAP/Proof). The same statements, and every definition they use, are
 in [`RestrictedAP/Frozen/`](RestrictedAP/Frozen), in the exact form the author approved before any
 proof used them: each theorem in a file of its own, and the eighteen definitions together in
@@ -144,11 +199,55 @@ and the iteration and conversion arguments of Propositions 6.1–6.6. The
 [semantic audit](semantic-audit.md) documents the precise correspondence and the Lean-level
 formulation details.
 
+## The inverse-theorem library
+
+The directory [`RestrictedAPInverse/`](RestrictedAPInverse) is a second Lean library of this
+repository, developed as a separate project by the same author. It proves the two external inverse
+theorems that the unconditional theorems use, together with the results of other papers that their
+proofs rely on:
+
+- `RestrictedAPInverse.u3_inverse_odd`: the $`U^3`$ inverse theorem over $`\mathbb{F}_p`$ for odd
+  primes $`p`$ with absolute constants (Gowers–Green–Manners–Tao, Corollary 1.2, via its Appendix C
+  and Green–Tao), from the proof of Marton's conjecture for bounded torsion in
+  [PFR](https://github.com/teorth/pfr) (`torsion_PFR`);
+- `RestrictedAPInverse.uk_inverse_quasipoly`: the quasipolynomial $`U^k`$ inverse theorem for
+  $`1 \le k \le p`$ (Milićević, Theorem 2), through the structure theorem for Freiman
+  multihomomorphisms, the extension theorem for multilinear maps, the bound for partition rank in
+  terms of analytic rank, and a robust Bogolyubov–Ruzsa lemma.
+
+Its main statements are in [`RestrictedAPInverse/Frozen/`](RestrictedAPInverse/Frozen), in the exact
+form the author approved before any proof used them. They are not part of the Comparator
+configuration, which compares the ten results of the paper; the kernel checks of `Solution` include
+them, since the unconditional theorems depend on them. Line references in its comments, such as
+`arXiv:2609.33733v2/multihom2.tex L265`, are line numbers in the LaTeX sources of these pinned arXiv
+versions:
+
+| Key | Paper | arXiv |
+|---|---|---|
+| GGMT2 | Gowers–Green–Manners–Tao, *Marton's conjecture in abelian groups with bounded torsion* | [2404.02244v2](https://arxiv.org/abs/2404.02244v2) |
+| Mil26 | Milićević, *A quasipolynomial inverse theorem for the* $`U^k(\mathbb{F}_p^n)`$ *norm in the high characteristic* | [2609.33733v2](https://arxiv.org/abs/2609.33733v2) |
+| GM | Gowers–Milićević, *An inverse theorem for Freiman multi-homomorphisms* | [2002.11667v4](https://arxiv.org/abs/2002.11667v4) |
+| GT | Green–Tao, *An inverse theorem for the Gowers* $`U^3(G)`$ *norm* | [math/0503014v4](https://arxiv.org/abs/math/0503014v4) |
+| QPU4 | Milićević, *Quasipolynomial inverse theorem for the* $`U^4(\mathbb{F}_p^n)`$ *norm* | [2410.08966v2](https://arxiv.org/abs/2410.08966v2) |
+| QPU4genab | Milićević, *General inverse theory for the* $`U^4`$ *norm* | [2601.01682](https://arxiv.org/abs/2601.01682) |
+| MultilinearExtensions | Gowers–Milićević, *A note on extensions of multilinear maps defined on multilinear varieties* | [1906.04807v1](https://arxiv.org/abs/1906.04807v1) |
+| LukaLowCodim | Milićević, *Low-codimensional subvarieties inside dense multilinear varieties* | [2512.14529v1](https://arxiv.org/abs/2512.14529v1) |
+| SchSis | Schoen–Sisask, *Roth's theorem for four variables and additive structures in sums of sparse sets* | [1408.2568v1](https://arxiv.org/abs/1408.2568v1) |
+| Janzer2 | Janzer, *Polynomial bound for the partition rank vs the analytic rank of tensors* | [1902.11207v3](https://arxiv.org/abs/1902.11207v3) |
+| LukaRank | Milićević, *Polynomial bound for partition rank in terms of analytic rank* | [1902.09830v2](https://arxiv.org/abs/1902.09830v2) |
+| CrootSisask | Croot–Sisask, *A probabilistic technique for finding almost-periods of convolutions* | [1003.2978v2](https://arxiv.org/abs/1003.2978v2) |
+
+Where a proof in `RestrictedAPInverse` departs from the printed argument, the comment at the
+declaration says how; possible errors noticed in these papers have not yet been independently
+verified and are not listed in the [errata record](docs/ERRATA-AND-DEVIATIONS.md).
+
 ## Build and verify
 
-Install the Lean toolchain selected by `lean-toolchain` (via
-[elan](https://github.com/leanprover/elan)). Dependencies are pinned in the committed
-`lake-manifest.json`; obtain the cache and then build:
+The toolchain is Lean `v4.37.0-rc1` (a release candidate) with Mathlib at commit `b5247b0`
+(`b5247b08f113aa4b0a7e8d7eff83846c3a7c672b`). Install the toolchain selected by `lean-toolchain`
+(via [elan](https://github.com/leanprover/elan)).
+
+Dependencies are pinned in the committed `lake-manifest.json`; obtain the cache and then build:
 
 ```sh
 lake exe cache get
@@ -158,10 +257,10 @@ python3 -B scripts/check_proof_policy.py
 ```
 
 The cache command downloads Mathlib's prebuilt files and makes the initial build much faster.
-`lake build` compiles all 76 Lean files of this repository. Do not run `lake update`
+`lake build` compiles all 543 Lean files of this repository. Do not run `lake update`
 merely to verify this checkout: it is a maintainer operation that changes the dependency lockfile.
 The last command scans every Lean file, checks that `Challenge.lean`, `Solution.lean` and
-`RestrictedAP/Frozen/` state the same seven theorems, that `RestrictedAP/Frozen/Definitions.lean`
+`RestrictedAP/Frozen/` state the same ten theorems, that `RestrictedAP/Frozen/Definitions.lean`
 repeats the imports and the eighteen definitions of `Challenge.lean` byte for byte, and checks the
 transitive axioms of the audited declarations.
 
@@ -172,6 +271,7 @@ import Solution
 
 #print axioms RestrictedAP.restricted_three_ap_bound
 #print axioms RestrictedAP.restricted_kap_bound_quasipoly
+#print axioms RestrictedAP.restricted_kap_bound_quasipoly_unconditional
 ```
 
 with `lake env lean <file>`. Each declaration depends only on `propext`, `Classical.choice` and
@@ -186,16 +286,18 @@ lake comparator
 ```
 
 Elsewhere, `lake comparator --inadvisably-no-sandbox` runs the same checks without the sandbox,
-which is only advisable for code you trust. A local run of that command accepted this repository;
-the [verification report](verification-report.md) records it.
+which is only advisable for code you trust. The [verification report](verification-report.md)
+records which runs of that command were made and on which commit.
 
 ## Errata and deviations
 
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) records every place where the Lean
-statements and proofs differ from the paper: 0 errata and 12 deviations. The main ones:
+statements and proofs differ from the paper: 0 errata and 13 deviations. The main ones:
 
 - the paper's constants are called effective; the Lean statements assert only their existence;
-- the external inverse theorems of Theorem 1.2 and the two table rows are explicit hypotheses;
+- the external inverse theorems of Theorem 1.2 and the two table rows are explicit hypotheses of
+  the conditional theorems; the unconditional theorems discharge them with the library
+  `RestrictedAPInverse` of this repository;
 - several steps the paper uses without proof are proved here, for example the transport of the
   inverse and partition hypotheses to coordinate faces, the uniformity of the thresholds in
   Propositions 6.1–6.2 in the density, and the positivity and attainment of $`r_{p,k}(n)`$.
@@ -204,22 +306,24 @@ statements and proofs differ from the paper: 0 errata and 12 deviations. The mai
 
 - [Paper-facing theorem statements and definitions](Challenge.lean)
 - [Frozen statements and definitions of the development](RestrictedAP/Frozen)
+- [Frozen statements of the inverse-theorem library](RestrictedAPInverse/Frozen)
 - [Local verification report](verification-report.md)
 - [Semantic comparison with the paper](semantic-audit.md)
 - [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md)
 
 ## License
 
-The Lean source code and repository documentation are licensed under [Apache-2.0](LICENSE). The
-manuscript in [`sources/`](sources) is included for reference; it is not covered by the Apache-2.0
-licence, and its copyright stays with its authors.
+The Lean source code (both libraries, `RestrictedAP` and `RestrictedAPInverse`) and repository
+documentation are licensed under [Apache-2.0](LICENSE). The dependencies Mathlib and PFR keep
+their own licences. The manuscript formalized here is not part of this repository (see the citation
+above); its copyright stays with its authors.
 
 ## Acknowledgement
 
 The proofs were written by AI agents (Claude Opus and Claude Sonnet, in Claude Code) under the
 direction of Anastasios Fragkos, who approved every main statement and definition in its exact Lean
-form before any proof used it. Statements were compared with the paper by independent reviewing
-agents, and every claimed result is checked by Lean; details are in
+form before any proof used it (in both libraries). Statements were compared with their sources by
+independent reviewing agents, and every claimed result is checked by Lean; details are in
 [`formalization.yaml`](formalization.yaml).
 
 The organization and verification workflow of this formalization come from the agent skills of

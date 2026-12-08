@@ -8,7 +8,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Pi
 public import RestrictedAP.Frozen.Definitions
-import Mathlib
 import RestrictedAP.LocalCube.Thm.Refresh
 
 /-!
