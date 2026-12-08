@@ -56,8 +56,8 @@ all sufficiently large `n`" is `∀ᶠ n in atTop`.
   `0 < t ≤ 1`, has correlation at least `I(t)` with `e_p(-P)` for a polynomial `P` over `𝔽_p` of
   total degree at most `s-1`. Monotonicity and `I(t) ≤ t`, which the paper's consumers assume, are
   not part of the definition; `I(t) ≤ t` on `(0,1)` is a consequence (`RestrictedAP.HasInverseBound.le_self`).
-- **Definitions of the inverse-theorem library.** The library `RestrictedAPInverse` states its inverse
-  theorems with its own copies of `ep`, `gowersCubeAvg` and `gowersNorm`, whose bodies are the same
+- **Definitions of the inverse-theorem modules.** The modules `RestrictedAPInverse.*` state their inverse
+  theorems with their own copies of `ep`, `gowersCubeAvg` and `gowersNorm`, whose bodies are the same
   text; `RestrictedAP.ep_eq_inverse` and `RestrictedAP.gowersNorm_eq_inverse` hold by `rfl`.
   `RestrictedAP.hinv_kap` and `RestrictedAP.hinv_four` turn its two theorems into the hypotheses
   `hinv` of the conditional Theorem 1.2 (at `s = k - 1`) and of the `k = 4` row.
@@ -94,7 +94,7 @@ Paths are relative to [`RestrictedAP/`](RestrictedAP); all names are in the name
 - The three external inverse theorems are hypotheses of the conditional Lean theorems, as in the
   paper, which uses them only through their stated conclusions (lines 125-135). The unconditional
   versions use Milićević's Theorem 2 and Gowers–Green–Manners–Tao's Corollary 1.2 as proved in the
-  library `RestrictedAPInverse` of this repository (which builds on the formalization of Marton's
+  `RestrictedAPInverse` modules of this repository (which builds on the formalization of Marton's
   conjecture for bounded torsion in PFR); every build of this repository checks their proofs. The Gowers–Milićević theorem is used by no unconditional theorem.
   Theorem 1.1, Theorem 3.1, Theorem 4.5 and Proposition 8.2 use no external input.
 - The paper calls its constants effective; the Lean statements assert their existence only.

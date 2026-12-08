@@ -14,7 +14,7 @@ project:
     into affine combinatorial subspaces with the paper's explicit constants; and the obstruction
     for step alphabets with fewer than k elements. The external inverse theorems (Milicevic's
     quasipolynomial U^k inverse theorem and the Gowers-Green-Manners-Tao U^3 inverse theorem over
-    F_p) are proved in the second library of this repository, RestrictedAPInverse, on which the
+    F_p) are proved in the RestrictedAPInverse modules of this repository, on which the
     three unconditional theorems depend; the conditional versions remain unchanged.
   authors:
     - "Anastasios Fragkos"
@@ -49,7 +49,7 @@ sources:
     location: "Theorem 2 (with Theorem 4)"
     relationship: "formalizes"
     note: >-
-      Version 2 (Nov 1, 2026). Formalized in the library RestrictedAPInverse of this repository
+      Version 2 (Nov 1, 2026). Formalized in the RestrictedAPInverse modules of this repository
       (RestrictedAPInverse.uk_inverse_quasipoly, deduced from Theorem 4,
       RestrictedAPInverse.Mil26.strFmult), together with the results of other papers its proof
       uses; RestrictedAP.restricted_kap_bound_quasipoly_unconditional uses it. The conditional
@@ -66,7 +66,7 @@ sources:
     location: "Corollary 1.2 and Appendix C (Theorem 1.1 is used as PFR's torsion_PFR)"
     relationship: "formalizes"
     note: >-
-      Version 2 (May 20, 2024). Formalized in the library RestrictedAPInverse of this repository
+      Version 2 (May 20, 2024). Formalized in the RestrictedAPInverse modules of this repository
       (RestrictedAPInverse.u3_inverse_odd), with the results of Green-Tao that its Appendix C uses;
       RestrictedAP.restricted_four_ap_bound_polynomial_unconditional uses it. The conditional k = 4
       row takes its conclusion as the explicit hypothesis hinv.
@@ -178,7 +178,7 @@ status:
     same statements. The ten sorry placeholders of Challenge.lean are the Comparator holes; no
     other Lean file of this repository contains sorry or a custom axiom outside comments. Three of
     the original results are conditional on external inverse theorems, which are explicit
-    hypotheses; their unconditional versions use the library RestrictedAPInverse of this
+    hypotheses; their unconditional versions use the RestrictedAPInverse modules of this
     repository. See verification-report.md.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -288,12 +288,12 @@ alignment:
       lean: "RestrictedAP.restricted_kap_bound_quasipoly_unconditional"
       module: "Solution.lean"
       status: "proved"
-      note: "Exponent A is existentially quantified (that of the inverse theorem); depends on the library RestrictedAPInverse of this repository."
+      note: "Exponent A is existentially quantified (that of the inverse theorem); depends on the RestrictedAPInverse modules of this repository."
     - source: "Remark 7.2, k = 4 row, unconditional, using Gowers–Green–Manners–Tao, Corollary 1.2 as formalized in RestrictedAPInverse"
       lean: "RestrictedAP.restricted_four_ap_bound_polynomial_unconditional"
       module: "Solution.lean"
       status: "proved"
-      note: "Exponent B = B0 p^3 for an absolute B0 > 0; depends on the library RestrictedAPInverse of this repository."
+      note: "Exponent B = B0 p^3 for an absolute B0 > 0; depends on the RestrictedAPInverse modules of this repository."
     - source: "Remark 7.2, fixed-height row, unconditional"
       lean: "RestrictedAP.restricted_kap_bound_tower_unconditional"
       module: "Solution.lean"
@@ -305,7 +305,7 @@ fidelity:
     The paper's constants are called effective; the Lean statements assert only their existence.
     The external inverse theorems of Theorem 1.2 and of the two further table rows are explicit
     hypotheses (HasInverseBound) of the conditional theorems; the three unconditional theorems
-    discharge them with the library RestrictedAPInverse of this repository (the tower row without the
+    discharge them with the RestrictedAPInverse modules of this repository (the tower row without the
     Gowers-Milicevic theorem). The unconditional k = 4 row asserts an absolute B0 > 0 with exponent
     B = B0 p^3, and the unconditional Theorem 1.2 asserts the existence of the exponent A.
     Definition 4.1 is encoded as a

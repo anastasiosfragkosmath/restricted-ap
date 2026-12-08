@@ -102,10 +102,10 @@ Lean theorems; the conditional versions remain in the library unchanged.
   $`r_{p,k}(n) \le C\,(\log^{(h+2)} n)^{-c}`$ for all sufficiently large $`n`$. It is derived from
   the unconditional Theorem 1.2 bound, so the Gowers–Milićević tower inverse theorem is not needed.
 
-The inverse theorems behind the first two are proved in the library `RestrictedAPInverse` of this
-repository (Milićević's Theorem 2 as `RestrictedAPInverse.uk_inverse_quasipoly` and
+The inverse theorems behind the first two are proved in the `RestrictedAPInverse` modules of
+this repository (Milićević's Theorem 2 as `RestrictedAPInverse.uk_inverse_quasipoly` and
 Gowers–Green–Manners–Tao's Corollary 1.2 as `RestrictedAPInverse.u3_inverse_odd`); see
-[The inverse-theorem library](#the-inverse-theorem-library).
+[The inverse-theorem modules](#the-inverse-theorem-modules).
 All three unconditional theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 `lake build` compiles the formalization with the pinned toolchain. The source-policy checks
@@ -199,10 +199,11 @@ and the iteration and conversion arguments of Propositions 6.1–6.6. The
 [semantic audit](semantic-audit.md) documents the precise correspondence and the Lean-level
 formulation details.
 
-## The inverse-theorem library
+## The inverse-theorem modules
 
-The directory [`RestrictedAPInverse/`](RestrictedAPInverse) is a second Lean library of this
-repository, developed as a separate project by the same author. It proves the two external inverse
+The directory [`RestrictedAPInverse/`](RestrictedAPInverse) holds the inverse theorems: Lean modules
+developed as a separate project by the same author and built with the rest of this repository as
+one library, `RestrictedAP`. It proves the two external inverse
 theorems that the unconditional theorems use, together with the results of other papers that their
 proofs rely on:
 
@@ -306,14 +307,14 @@ statements and proofs differ from the paper: 0 errata and 13 deviations. The mai
 
 - [Paper-facing theorem statements and definitions](Challenge.lean)
 - [Frozen statements and definitions of the development](RestrictedAP/Frozen)
-- [Frozen statements of the inverse-theorem library](RestrictedAPInverse/Frozen)
+- [Frozen statements of the inverse theorems](RestrictedAPInverse/Frozen)
 - [Local verification report](verification-report.md)
 - [Semantic comparison with the paper](semantic-audit.md)
 - [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md)
 
 ## License
 
-The Lean source code (both libraries, `RestrictedAP` and `RestrictedAPInverse`) and repository
+The Lean source code (the modules `RestrictedAP.*` and `RestrictedAPInverse.*`) and repository
 documentation are licensed under [Apache-2.0](LICENSE). The dependencies Mathlib and PFR keep
 their own licences. The manuscript formalized here is not part of this repository (see the citation
 above); its copyright stays with its authors.
@@ -322,7 +323,7 @@ above); its copyright stays with its authors.
 
 The proofs were written by AI agents (Claude Opus and Claude Sonnet, in Claude Code) under the
 direction of Anastasios Fragkos, who approved every main statement and definition in its exact Lean
-form before any proof used it (in both libraries). Statements were compared with their sources by
+form before any proof used it (the inverse theorems included). Statements were compared with their sources by
 independent reviewing agents, and every claimed result is checked by Lean; details are in
 [`formalization.yaml`](formalization.yaml).
 

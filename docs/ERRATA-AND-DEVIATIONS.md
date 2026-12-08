@@ -57,7 +57,7 @@ None.
    Corollary 1.2, lines 1951-1963; Gowers–Milićević, Theorem 8, lines 2129-2144), which the paper
    uses only through their conclusions (lines 125-135). Each is an explicit hypothesis `hinv` of the
    conditional Lean theorem, and none is assumed as an axiom (the unconditional versions of
-   deviation 13 use the formalizations of the first two in the library `RestrictedAPInverse`). Theorem 1.2's constant
+   deviation 13 use the formalizations of the first two in the `RestrictedAPInverse` modules). Theorem 1.2's constant
    `C_{p,s}` of the inverse theorem is any real number in the hypothesis (enlarging it only weakens
    the hypothesis). The alternative routes of the proof of Theorem 1.2 for `k = 5` (through
    Lemma 7.1) and `k = 4` (lines 2188-2199) are not formalized: the Lean theorem takes the general
@@ -152,7 +152,7 @@ None.
 
 13. **Theorem 1.2 and Remark 7.2 without the inverse hypotheses.** Scope. Three further theorems
    state these bounds without the hypothesis `hinv`. The inverse theorems they need are proved in
-   the library `RestrictedAPInverse` of this repository: Milićević, Theorem 2, as
+   the `RestrictedAPInverse` modules of this repository: Milićević, Theorem 2, as
    `RestrictedAPInverse.uk_inverse_quasipoly`, and Gowers–Green–Manners–Tao, Corollary 1.2, as
    `RestrictedAPInverse.u3_inverse_odd`. In `restricted_kap_bound_quasipoly_unconditional` the
    exponent `A ≥ 1` is existentially quantified, since the paper's `A` is the unspecified exponent
@@ -192,7 +192,7 @@ formalized, and its statement was not compared with the preprint.
 Gowers–Green–Manners–Tao, *Marton's conjecture in abelian groups with bounded torsion*
 (arXiv:2404.02244v2), Corollary 1.2, and Milićević, arXiv:2609.33733v2, Theorem 2, enter the
 conditional theorems only through `hinv`, in the forms printed in the paper (lines 1951-1963,
-1968-1975). They are formalized, against the pinned preprints, in the library `RestrictedAPInverse` of this
+1968-1975). They are formalized, against the pinned preprints, in the `RestrictedAPInverse` modules of this
 repository, and the unconditional theorems of deviation 13 use those formalizations. This record
 covers the paper only: departures of `RestrictedAPInverse` from its sources are described in the
 comments at the declarations concerned, and possible errors noticed in those sources have not yet

@@ -16,8 +16,8 @@ python3 -B scripts/check_proof_policy.py
 ```
 
 The first command downloads Mathlib's prebuilt files. `lake build` compiles all 543 Lean files of
-this repository: the library `RestrictedAP`, `Challenge` and `Solution`, and the library
-`RestrictedAPInverse` of inverse theorems on which the three unconditional theorems depend. Every declaration is
+this repository: the library `RestrictedAP` (the modules `RestrictedAP.*` and the inverse theorems
+`RestrictedAPInverse.*` on which the three unconditional theorems depend), `Challenge` and `Solution`. Every declaration is
 checked by the Lean kernel when its module is compiled. The only `sorry` warnings are the ten
 intentional placeholders of `Challenge.lean`.
 
@@ -76,7 +76,7 @@ with `lake env lean <file>`.
 Recorded local checks (2026-12-07, on a MacBook Pro (M4 Pro, 24 GB) running macOS):
 
 - a build of this tree with empty project build files, its Mathlib dependencies provisioned from a
-  local copy of the pinned packages instead of `lake exe cache get`, completed with 9,529 jobs; the only
+  local copy of the pinned packages instead of `lake exe cache get`, completed with 9,527 jobs; the only
   `sorry` warnings were the ten of `Challenge.lean`;
 - `scripts/test_proof_policy.py` passed its 20 tests;
 - `scripts/check_proof_policy.py` passed the source, statement and configuration checks, and each audited
@@ -115,7 +115,7 @@ here.
 
 The external inverse theorems used by Theorem 1.2 and by the two table rows are hypotheses of the
 conditional theorems. The three unconditional theorems use Milićević's Theorem 2 and
-Gowers–Green–Manners–Tao's Corollary 1.2 as proved in the library `RestrictedAPInverse`
+Gowers–Green–Manners–Tao's Corollary 1.2 as proved in the `RestrictedAPInverse` modules
 of this repository; the kernel checks above (the build, the replay of the import closure of
-`Solution` and Comparator's export) include that library and its dependency PFR. See the [semantic audit](semantic-audit.md) and
+`Solution` and Comparator's export) include those modules and their dependency PFR. See the [semantic audit](semantic-audit.md) and
 the [errata and deviations](docs/ERRATA-AND-DEVIATIONS.md).
