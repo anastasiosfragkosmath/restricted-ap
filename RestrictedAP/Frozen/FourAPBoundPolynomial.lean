@@ -27,8 +27,8 @@ namespace RestrictedAP
 /-- **Sharper four-term bound (table row 3; Remark 7.2 `rem:other-rows`, lines 2203-2205;
 Corollary 6.4).** Let `p ≥ 5` be prime and suppose a polynomial `U^3` inverse theorem
 (Gowers–Green–Manners–Tao, Corollary 1.2, lines 1951-1962) holds in the form
-`I_{p,3}(t) = c min{t, 1/2}^B` with `c > 0`, `B ≥ 0`. Then
-`r_{p,4}(n) ≤ C_p (log log n)^{-1/(31 + 4B)}` for all sufficiently large `n`. -/
+`I_{p,3}(t) = c min{t, 1/2}^B` with `c > 0`, `B ≥ 0`. Then there is `C` (depending on `p`, `c`
+and `B`) with `r_{p,4}(n) ≤ C (log log n)^{-1/(31 + 4B)}` for all sufficiently large `n`. -/
 theorem restricted_four_ap_bound_polynomial (p : ℕ) [Fact p.Prime] (hp : 4 ≤ p) (c B : ℝ)
     (hc : 0 < c) (hB : 0 ≤ B) (hinv : HasInverseBound p 3 fun t => c * min t (1 / 2) ^ B) :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,

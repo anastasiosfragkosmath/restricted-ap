@@ -297,8 +297,12 @@ statements and proofs differ from the paper: 0 errata and 13 deviations. The mai
 
 - the paper's constants are called effective; the Lean statements assert only their existence;
 - the external inverse theorems of Theorem 1.2 and the two table rows are explicit hypotheses of
-  the conditional theorems; the unconditional theorems discharge them with the library
-  `RestrictedAPInverse` of this repository;
+  the conditional theorems. The conditional fixed-height bound assumes the Gowers–Milićević tower
+  inverse estimate, which is not proved here. The unconditional Theorem 1.2 and four-term bound
+  use the inverse theorems of Milićević and of Gowers–Green–Manners–Tao, proved in the
+  `RestrictedAPInverse` modules of this repository. The unconditional fixed-height bound follows
+  from the stronger unconditional quasipolynomial bound of Theorem 1.2, not from a tower inverse
+  theorem;
 - several steps the paper uses without proof are proved here, for example the transport of the
   inverse and partition hypotheses to coordinate faces, the uniformity of the thresholds in
   Propositions 6.1–6.2 in the density, and the positivity and attainment of $`r_{p,k}(n)`$.

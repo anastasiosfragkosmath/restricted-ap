@@ -139,6 +139,18 @@ sources:
     note: Formalized in RestrictedAPInverse; supplies the L^p almost-periodicity theorem that the Schoen-Sisask paper cites without proof.
     author_endorsement: not-contacted
 
+related_formalizations:
+  - id: "https://github.com/teorth/pfr"
+    relationship: "builds-on"
+    note: >-
+      Formalization of the polynomial Freiman-Ruzsa conjecture, a direct dependency of this
+      repository pinned at commit 33488bffbe72da5f8939701e89d1ccc0d6954ce6. Its theorem torsion_PFR,
+      Marton's conjecture for abelian groups of bounded torsion (Gowers-Green-Manners-Tao,
+      Theorem 1.1), supplies an input to the formalized U^3 inverse theorem
+      RestrictedAPInverse.u3_inverse_odd (their Corollary 1.2, via Appendix C), which
+      RestrictedAP.restricted_four_ap_bound_polynomial_unconditional uses. The formalization of
+      Milicevic's Theorem 2 also applies it (RestrictedAPInverse.Marton.ApproxHom).
+
 classification:
   arxiv: ["math.CO", "math.NT"]
   msc2020: ["11B30", "11B25", "05D10"]
@@ -304,9 +316,12 @@ fidelity:
   divergences: >-
     The paper's constants are called effective; the Lean statements assert only their existence.
     The external inverse theorems of Theorem 1.2 and of the two further table rows are explicit
-    hypotheses (HasInverseBound) of the conditional theorems; the three unconditional theorems
-    discharge them with the RestrictedAPInverse modules of this repository (the tower row without the
-    Gowers-Milicevic theorem). The unconditional k = 4 row asserts an absolute B0 > 0 with exponent
+    hypotheses (HasInverseBound) of the conditional theorems; the conditional fixed-height row
+    assumes the Gowers-Milicevic tower inverse estimate, which is not proved here. The unconditional
+    Theorem 1.2 and k = 4 row use the inverse theorems of Milicevic and of Gowers-Green-Manners-Tao,
+    proved in the RestrictedAPInverse modules of this repository. The unconditional fixed-height row
+    follows from the stronger unconditional quasipolynomial bound of Theorem 1.2, not from a tower
+    inverse theorem. The unconditional k = 4 row asserts an absolute B0 > 0 with exponent
     B = B0 p^3, and the unconditional Theorem 1.2 asserts the existence of the exponent A.
     Definition 4.1 is encoded as a
     predicate on the direction vectors and the affine map. Every difference from the paper is

@@ -8,7 +8,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Pi
 
-
 /-!
 # Challenge: *Quantitative bounds for restricted `k`-term progressions*
 
@@ -22,13 +21,14 @@ a nonzero vector with every coordinate in `{0, 1, …, k-1}`.
   `U^{k-1}` inverse theorem with exponent `A ≥ 1` (Milićević 2026, an external input stated as the
   hypothesis `hinv`), `r_{p,k}(n) ≤ C exp[-c (log log log n)^{1/A}]` for large `n`.
 * `restricted_four_ap_bound_polynomial`, `restricted_kap_bound_tower`: the two further rows of the
-  results table, conditional on the polynomial `U^3` inverse theorem (Gowers–Green–Manners–Tao)
-  and on a fixed-height tower inverse theorem (Gowers–Milićević), each stated as `hinv`.
+  results table, conditional (as `hinv`) on the polynomial `U^3` inverse theorem
+  (Gowers–Green–Manners–Tao) and on the fixed-height tower inverse estimate (Gowers–Milićević).
 * `local_cube_inequality` (Theorem 3.1), `polynomial_constant_partition` (Theorem 4.5) and
   `small_alphabet_obstruction` (Proposition 8.2): the internal components and the obstruction.
-* `restricted_kap_bound_quasipoly_unconditional`, `restricted_four_ap_bound_polynomial_unconditional`,
-  `restricted_kap_bound_tower_unconditional`: the three bounds above without the `hinv` hypothesis,
-  now that the inverse theorems are proved.
+* `restricted_kap_bound_quasipoly_unconditional`, `restricted_four_ap_bound_polynomial_unconditional`:
+  Theorem 1.2 and the four-term bound without `hinv`, by inverse theorems proved in this repository.
+* `restricted_kap_bound_tower_unconditional`: the fixed-height bound without `hinv`, derived from the
+  stronger unconditional quasipolynomial bound; the tower inverse estimate is not proved or used.
 
 The constants called "effective" in the paper are asserted to exist only; effectivity is not
 formalized. Every definition is the frozen, author-approved definition of the same name.
@@ -185,8 +185,8 @@ theorem restricted_kap_bound_quasipoly (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 
 /-- **Sharper four-term bound (table row 3; Remark 7.2 `rem:other-rows`, lines 2203-2205;
 Corollary 6.4).** Let `p ≥ 5` be prime and suppose a polynomial `U^3` inverse theorem
 (Gowers–Green–Manners–Tao, Corollary 1.2, lines 1951-1962) holds in the form
-`I_{p,3}(t) = c min{t, 1/2}^B` with `c > 0`, `B ≥ 0`. Then
-`r_{p,4}(n) ≤ C_p (log log n)^{-1/(31 + 4B)}` for all sufficiently large `n`. -/
+`I_{p,3}(t) = c min{t, 1/2}^B` with `c > 0`, `B ≥ 0`. Then there is `C` (depending on `p`, `c`
+and `B`) with `r_{p,4}(n) ≤ C (log log n)^{-1/(31 + 4B)}` for all sufficiently large `n`. -/
 theorem restricted_four_ap_bound_polynomial (p : ℕ) [Fact p.Prime] (hp : 4 ≤ p) (c B : ℝ)
     (hc : 0 < c) (hB : 0 ≤ B) (hinv : HasInverseBound p 3 fun t => c * min t (1 / 2) ^ B) :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
