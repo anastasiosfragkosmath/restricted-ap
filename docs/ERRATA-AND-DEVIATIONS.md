@@ -1,7 +1,7 @@
 # Errata and deviations
 
 This record lists every place where the Lean statements and proofs of this repository differ from
-the paper. An **erratum** is a defect in the paper itself; a **deviation** is a deliberate
+the paper and its revision. An **erratum** is a defect in the paper itself; a **deviation** is a deliberate
 difference that is not a defect of the paper: scope, Lean conventions, encodings, and arguments
 supplied here for steps the paper uses without proof. Following a conservative policy, a gap counts
 as an erratum only when a printed assertion is false; a missing argument for a true step is listed
@@ -23,6 +23,13 @@ unconditional versions `RestrictedAP.restricted_kap_bound_quasipoly_unconditiona
 | Source | Errata | Deviations |
 |---|---|---|
 | *Quantitative bounds for restricted $`k`$-term progressions* | 0 | 13 |
+| the same, revision of December 17, 2026 | 0 | 1 |
+| hexagon 2612.01742 ([PIT26]), Theorems 1.1 and 1.3 | not assessed | 2 |
+
+The three compared theorems of the revision (`RestrictedAP.restricted_kap_bound_polynomial_unconditional`,
+`RestrictedAP.polynomial_inverse_theorem`, `RestrictedAP.common_physical_factors_det`) also depend
+only on `propext`, `Classical.choice` and `Quot.sound`; their deviations, 14 to 16, are listed in
+[the section on the revision](#the-revision-of-december-17-2026-and-pit26).
 
 ## Quantitative bounds for restricted $`k`$-term progressions
 
@@ -162,6 +169,46 @@ None.
    fixed height `h ≥ 1` (Remark 7.2 uses the height `h_{k-1}` of the Gowers–Milićević theorem) and
    is derived from the unconditional Theorem 1.2 bound, which is eventually stronger; the
    Gowers–Milićević theorem is not used. The conditional theorems are unchanged.
+
+## The revision of December 17, 2026 and [PIT26]
+
+The revision of December 17, 2026 of the manuscript (LaTeX source SHA-256
+`7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b`) and hexagon 2612.01742v1 ([PIT26],
+*Polynomial inverse theorems for the Gowers norms over prime fields of high characteristic*) are not
+included in this repository; line numbers refer to their LaTeX sources. As for the
+`RestrictedAPInverse` modules, departures of the `RestrictedKAP` proofs from the printed arguments
+of [PIT26] are described in the comments at the declarations concerned, and possible errors noticed
+in [PIT26] have not been independently verified, so none is listed here.
+
+14. **Revised Theorem 1.2 (`thm:main`, lines 111-131), rows `4 ≤ k ≤ p`.** Convention.
+    `restricted_kap_bound_polynomial_unconditional` asserts that some `B ≥ 0` and `C` give
+    `r_{p,k}(n) ≤ C (log log n)^{-1/(K-1)}` with `K = k (2^{k-1} + B)` for all sufficiently large
+    `n`. The paper's `B` is the exponent `C_{p,k-1}` of [PIT26], Theorem 1.1, which [PIT26] does not
+    make explicit; in Lean it is existentially quantified, and it is the exponent that
+    `polynomial_inverse_theorem` produces at `s = k - 1`. The table's row `k = 4` (input `GGMT`,
+    `C_{p,3} = B_p`) is the case `k = 4` of the same theorem: at `s = 3` the exponent of [PIT26] is
+    that of the `U^3` inverse theorem `RestrictedAPInverse.u3_inverse_odd`. The row `k = 3` is
+    `restricted_three_ap_bound`, unchanged; `RestrictedKAP.main_bounds` states all rows together.
+
+15. **[PIT26], Theorem 1.1 (`main`, lines 57-67).** Convention. The constants are `0 < c ≤ 1` and
+    `C ≥ 0` instead of `c_{p,s}, C_{p,s} > 0`; the two forms are equivalent for `0 < δ ≤ 1`, since
+    `c` can be decreased and `C` increased. A classical polynomial of total degree at most `s - 1`
+    is an `MvPolynomial (Fin n) (ZMod p)` of total degree at most `s - 1`, evaluated at `x`, as
+    lines 68-69 describe ("represented by an ordinary polynomial in `n` coordinates"); every `n ≥ 0`
+    is allowed, as printed.
+
+16. **[PIT26], Theorem 1.3 (`pencil`, lines 130-139).** Scope and convention. Only the first
+    conclusion, `Det_d`, is a compared theorem (`common_physical_factors_det`). The second, `Ran_d`,
+    is proved as `RestrictedKAP.PIT.common_physical_factors_ran`, but its statement uses a
+    distribution on subspaces (`RestrictedKAP.PIT.RandomSubspace`) that has not been frozen. The
+    linear map `T : Λ → W_{[d]}` is a function `T` from a finite `𝔽_p`-space `Λ` to the forms on
+    `∏ᵢ Gᵢ` (finite `𝔽_p`-spaces `Gᵢ`) that is additive in `a`, each `T_a` being additive in every
+    coordinate (`IsCoordForm p univ`); over `𝔽_p` additivity is linearity. `O_{p,d}(·)` is a
+    constant `C > 0` depending only on `p` and `d`, chosen before the spaces; "forms on nonempty
+    proper subsets" are forms `φ_j` on supports `J_j` with `J_j ≠ ∅` and `J_j ≠ [d]`; "the ideal
+    contains the whole image" is `InFormIdeal p J φ (T a)` for every `a`, the multidegree-`(1,…,1)`
+    span `(B)_{[d]}` of lines 114-117. `partitionRank` is the least `r` with a decomposition into at
+    most `r` partition products (`0` if there is none, which cannot happen for `d ≥ 2`).
 
 ## Differences in the proof route
 

@@ -10,6 +10,11 @@ verbatim in [`Challenge.lean`](Challenge.lean) (the theorems also in
 [`Solution.lean`](Solution.lean)). Intentional differences from the paper are collected in
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md).
 
+The three results of the revision of December 17, 2026 (LaTeX source SHA-256
+`7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b`) and of hexagon 2612.01742v1
+([PIT26]) are listed in [their own section](#the-revision-of-december-17-2026); their statements
+await the author's approval.
+
 ## Headline results
 
 | Paper | Lean | Hypotheses and conclusion |
@@ -67,6 +72,39 @@ all sufficiently large `n`" is `∀ᶠ n in atTop`.
   with every point in exactly one image (`∃!`).
 - **Constants of Theorem 4.5.** `partitionConst` and `partitionThreshold` are the printed formulas
   for `c_{p,R,d}` (lines 1236-1239) and the recursion for `N_{p,R,d}` (lines 1240-1244).
+
+## The revision of December 17, 2026
+
+| Source | Lean | Hypotheses and conclusion |
+|---|---|---|
+| Revision, Theorem 1.2 (`thm:main`, lines 111-131), rows `4 ≤ k ≤ p` | `RestrictedAP.restricted_kap_bound_polynomial_unconditional` | `p` prime, `4 ≤ k ≤ p`; `∃ B, 0 ≤ B ∧ ∃ C,` eventually `r_{p,k}(n) ≤ C (log log n)^(-(1/(k (2^(k-1) + B) - 1)))`. `B` is the exponent `C_{p,k-1}` of [PIT26], Theorem 1.1 (deviation 14). |
+| [PIT26], Theorem 1.1 (`main`, lines 57-67) | `RestrictedAP.polynomial_inverse_theorem` | `3 ≤ s`, `p` prime, `s - 1 < p`; `∃ c C, 0 < c ∧ c ≤ 1 ∧ 0 ≤ C ∧` for every `n`, every `f : (Fin n → ZMod p) → ℂ` with `‖f x‖ ≤ 1` and every `0 < δ ≤ 1` with `δ ≤ gowersNorm s f`, some `P : MvPolynomial (Fin n) (ZMod p)` with `P.totalDegree ≤ s - 1` has `c δ^C ≤ ‖𝔼 x, f x * ep p (-eval x P)‖` (deviation 15). |
+| [PIT26], Theorem 1.3, `Det_d` (`pencil`, lines 130-139) | `RestrictedAP.common_physical_factors_det` | `p` prime, `5 ≤ p`, `2 ≤ d < p`; `∃ C > 0,` for all finite `𝔽_p`-spaces `G : Fin d → Type`, `Λ` and every `T : Λ → (∏ᵢ Gᵢ) → ZMod p` additive in `a` with each `T a` a `d`-linear form (`IsCoordForm p univ`), there are `m ≤ C 𝔼_a partitionRank p (T a)` forms `φ_j` on supports `J_j` with `∅ ≠ J_j ≠ univ` and `InFormIdeal p J φ (T a)` for every `a` (deviation 16). |
+
+The four definitions these statements add, appended to `RestrictedAP/Frozen/Definitions.lean`:
+
+- `IsCoordForm p I f`: `f` depends only on the coordinates in `I` and is additive in each of them;
+  the same body as `RestrictedAPInverse.IsFormOn`.
+- `PartitionRankAtMost p α r`: `α = Σ_{j < r'} β_j γ_j` with `r' ≤ r`, `β_j` a form on `I_j` and `γ_j` a
+  form on its complement, `∅ ≠ I_j ≠ ι`; the same body as `RestrictedAPInverse.PartitionRankLE`.
+- `partitionRank p α`: the least such `r` (`0` if there is none); the same body as
+  `RestrictedKAP.PIT.prank`.
+- `InFormIdeal p J φ α`: `α = Σ_j φ_j ψ_j` with `ψ_j` a form on the complement of `J_j`; the same body as
+  `RestrictedKAP.PIT.InIdealOf`.
+
+The proofs in `RestrictedAP/Proof/` (`KAPBoundPolynomialUnconditional.lean`,
+`PolynomialInverseTheorem.lean`, `CommonPhysicalFactorsDet.lean`) apply the `RestrictedKAP` theorems
+of the same names, whose statements unfold to the frozen ones. The supporting results:
+
+| Source | Lean (file) |
+|---|---|
+| Revision, Corollary 6.5(a) | `RestrictedKAP.restricted_kap_bound_polynomial` (`RestrictedKAP/Bounds/Polynomial.lean`) |
+| Revision, Section 7 | `RestrictedKAP.hasInverseBound_of_inverseHolds` (`RestrictedKAP/Bounds/Unconditional.lean`), `RestrictedKAP.main_bounds` (`RestrictedKAP/MainBounds.lean`) |
+| [PIT26], the base case `s = 3` | `RestrictedKAP.PIT.inverseHolds_three` (`RestrictedKAP/PIT/Induction.lean`), from `RestrictedAPInverse.u3_inverse_odd` |
+| [PIT26], Proposition 1.2 and the induction step | `RestrictedKAP.PIT.inverseHolds_succ`, `RestrictedKAP.PIT.polynomial_inverse_theorem` (`RestrictedKAP/PIT/RanFinalProved.lean`) |
+| [PIT26], Theorem 1.3, `Ran_d`, and the ledger halving | `RestrictedKAP.PIT.CommonFactors.common_physical_factors_ran`, `RestrictedKAP.PIT.RanSteps.Raw.ledger_halving` (`RestrictedKAP/PIT/RanFinalProved.lean`) |
+| [PIT26], Section 1.2 (Chen–Ye) | `RestrictedKAP.PIT.chen_ye` (`RestrictedKAP/PIT/ChenYeFinal.lean`) |
+| [PIT26], Appendices A and B | `RestrictedKAP.PIT.matrix_stability` (`RestrictedKAP/PIT/MatrixStabilityFinal.lean`) |
 
 ## Other article-facing declarations
 

@@ -6,6 +6,11 @@ progressions*, manuscript, version of December 3, 2026. The manuscript is not in
 repository. Line numbers cited in the Lean files and the documentation refer to its LaTeX source,
 whose SHA-256 is `567eda51ec60a06aa6e36e464204bfa9df055414f91417ebc43dc4e644300810`.
 
+The repository also formalizes the paper's revision of December 17, 2026, whose Theorem 1.2 improves
+the bounds for $`4 \le k \le p`$ to $`C(\log\log n)^{-c}`$, together with the result it now uses:
+the polynomial $`U^s`$ inverse theorem over $`\mathbb{F}_p`$ for $`p > s - 1`$ of hexagon 2612.01742
+([PIT26]). See [The revision of December 17, 2026](#the-revision-of-december-17-2026).
+
 ## Main results
 
 Let $`p`$ be a prime and $`3 \le k \le p`$. A *restricted $`k`$-term progression* in
@@ -85,6 +90,31 @@ in other papers (Milićević; Gowers–Green–Manners–Tao; Gowers–Milićevi
 Lean theorems above, as in the paper, these enter only through their conclusions: each is an
 explicit hypothesis `hinv` of the Lean theorem, and none is assumed as an axiom.
 
+**The revision of December 17, 2026.** The following results have also been formally verified in
+Lean, without hypotheses; see [`docs/REVISION-2026-12-17.md`](docs/REVISION-2026-12-17.md).
+
+- **Theorem 1.2 of the revision**, rows $`4 \le k \le p`$
+  (`RestrictedAP.restricted_kap_bound_polynomial_unconditional`): there are $`B \ge 0`$ and $`C`$
+  such that, for all sufficiently large $`n`$,
+  ```math
+  r_{p,k}(n) \le C\,(\log\log n)^{-1/(K-1)}, \qquad K = k\,(2^{k-1} + B),
+  ```
+  where $`B`$ is the exponent of the polynomial $`U^{k-1}`$ inverse theorem below. The row
+  $`k = 3`$ is Theorem 1.1 above; `RestrictedKAP.main_bounds` states all rows together.
+- **[PIT26], Theorem 1.1** (`RestrictedAP.polynomial_inverse_theorem`): for $`s \ge 3`$ and a prime
+  $`p > s - 1`$ there are $`0 \lt c \le 1`$ and $`C \ge 0`$ such that every
+  $`f : \mathbb{F}_p^n \to \mathbb{C}`$ bounded by $`1`$ with $`\|f\|_{U^s} \ge \delta`$,
+  $`0 \lt \delta \le 1`$, satisfies $`|\mathbb{E}_x f(x) e_p(-P(x))| \ge c\,\delta^C`$ for some
+  classical polynomial $`P`$ of total degree at most $`s - 1`$, uniformly in $`n`$.
+- **[PIT26], Theorem 1.3, part $`\mathrm{Det}_d`$** (`RestrictedAP.common_physical_factors_det`):
+  for $`p \ge 5`$ and $`2 \le d \lt p`$, the $`d`$-linear forms $`T_a`$ of a linear family lie in the
+  ideal of $`O_{p,d}(\mathbb{E}_a \operatorname{pr} T_a)`$ fixed forms on nonempty proper subsets of
+  the coordinates.
+
+The induction of [PIT26] starts from the $`U^3`$ inverse theorem of Gowers–Green–Manners–Tao, proved
+in the `RestrictedAPInverse` modules. These results are in the `RestrictedKAP` modules of this
+repository and depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
 **Unconditional versions.** The three bounds are also proved without hypotheses, as three further
 Lean theorems; the conditional versions remain in the library unchanged.
 
@@ -110,14 +140,15 @@ All three unconditional theorems depend only on `propext`, `Classical.choice` an
 
 `lake build` compiles the formalization with the pinned toolchain. The source-policy checks
 prohibit placeholders and proof-bypass mechanisms in every Lean file of the repository, except the
-ten intentional placeholders of `Challenge.lean`. The explicit axiom audit reports only Lean's
+thirteen intentional placeholders of `Challenge.lean`. The explicit axiom audit reports only Lean's
 standard axioms `propext`, `Classical.choice` and `Quot.sound` for the audited declarations.
 
-The seven original results and the three unconditional theorems are configured for Comparator
+The seven original results, the three unconditional theorems and the three results of the revision
+are configured for Comparator
 ([`comparator.json`](comparator.json)), which compares the statements in
 [`Challenge.lean`](Challenge.lean) with the proofs made available through
 [`Solution.lean`](Solution.lean). `Challenge.lean` is a statement specification that imports
-Mathlib only and has ten intentional placeholders.
+Mathlib only and has thirteen intentional placeholders.
 
 This repository reports local Lean verification: the included proofs are checked by Lean's kernel
 with the pinned toolchain. The [verification report](verification-report.md) records the scope and
@@ -138,7 +169,12 @@ The review-facing statements, with the definitions they use, are in
 
 and the three unconditional theorems `RestrictedAP.restricted_kap_bound_quasipoly_unconditional`,
 `RestrictedAP.restricted_four_ap_bound_polynomial_unconditional` and
-`RestrictedAP.restricted_kap_bound_tower_unconditional`, stated after the seven in `Challenge.lean`.
+`RestrictedAP.restricted_kap_bound_tower_unconditional`, stated after the seven in `Challenge.lean`,
+followed by the three results of the revision of December 17, 2026:
+
+- `RestrictedAP.restricted_kap_bound_polynomial_unconditional` (Theorem 1.2 of the revision, `thm:main`, rows $`4 \le k \le p`$)
+- `RestrictedAP.polynomial_inverse_theorem` ([PIT26], Theorem 1.1)
+- `RestrictedAP.common_physical_factors_det` ([PIT26], Theorem 1.3, part $`\mathrm{Det}_d`$)
 
 The two headline bounds read:
 
@@ -182,10 +218,11 @@ theorem restricted_kap_bound_tower_unconditional (p : ℕ) [Fact p.Prime] (k : �
       restrictedAPDensity p k n ≤ C * (Real.log^[h + 2] (n : ℝ)) ^ (-c)
 ```
 
-`Solution.lean` states the ten theorems with the same statements and proves each by its proof in
+`Solution.lean` states the thirteen theorems with the same statements and proves each by its proof in
 [`RestrictedAP/Proof/`](RestrictedAP/Proof). The same statements, and every definition they use, are
 in [`RestrictedAP/Frozen/`](RestrictedAP/Frozen), in the exact form the author approved before any
-proof used them: each theorem in a file of its own, and the eighteen definitions together in
+proof used them (the statements of the revision await that approval): each theorem in a file of
+its own, and the twenty-two definitions together in
 [`RestrictedAP/Frozen/Definitions.lean`](RestrictedAP/Frozen/Definitions.lean), whose imports and
 definition text are those of `Challenge.lean` byte for byte. One module for the definitions makes
 them elaborate to exactly the terms of `Challenge.lean`, which Comparator requires: Lean shares
@@ -218,7 +255,7 @@ proofs rely on:
 
 Its main statements are in [`RestrictedAPInverse/Frozen/`](RestrictedAPInverse/Frozen), in the exact
 form the author approved before any proof used them. They are not part of the Comparator
-configuration, which compares the ten results of the paper; the kernel checks of `Solution` include
+configuration, which compares the thirteen results of the paper and of its revision; the kernel checks of `Solution` include
 them, since the unconditional theorems depend on them. Line references in its comments, such as
 `arXiv:2609.33733v2/multihom2.tex L265`, are line numbers in the LaTeX sources of these pinned arXiv
 versions:
@@ -242,6 +279,21 @@ Where a proof in `RestrictedAPInverse` departs from the printed argument, the co
 declaration says how; possible errors noticed in these papers have not yet been independently
 verified and are not listed in the [errata record](docs/ERRATA-AND-DEVIATIONS.md).
 
+## The revision of December 17, 2026
+
+The directory [`RestrictedKAP/`](RestrictedKAP) formalizes the revision of December 17, 2026 of the
+paper (LaTeX source SHA-256 `7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b`; not
+included) and the polynomial inverse theorem of hexagon 2612.01742 ([PIT26], *Polynomial inverse
+theorems for the Gowers norms over prime fields of high characteristic*; not included). It proves
+Theorem 1.1 of [PIT26] by induction on $`s`$, from the $`U^3`$ inverse theorem
+`RestrictedAPInverse.u3_inverse_odd`, through its Proposition 1.2 and the tensor estimates of its
+Theorems 1.3 and 1.4 (the Chen–Ye comparison of analytic and partition rank, the matrix stability of
+its appendices, and the ledger halving at every arity), and derives the revised Theorem 1.2 from it
+with the dyadic iteration of `RestrictedAP/Iteration/Refined.lean`. The modules were developed as a
+separate Lake project on top of commit `96ad8c6` of this repository and were added here as
+module-system files with their statements unchanged. The
+[revision notes](docs/REVISION-2026-12-17.md) give the layout and the details.
+
 ## Build and verify
 
 The toolchain is Lean `v4.37.0-rc1` (a release candidate) with Mathlib at commit `b5247b0`
@@ -258,11 +310,11 @@ python3 -B scripts/check_proof_policy.py
 ```
 
 The cache command downloads Mathlib's prebuilt files and makes the initial build much faster.
-`lake build` compiles all 543 Lean files of this repository. Do not run `lake update`
+`lake build` compiles all 828 Lean files of this repository. Do not run `lake update`
 merely to verify this checkout: it is a maintainer operation that changes the dependency lockfile.
 The last command scans every Lean file, checks that `Challenge.lean`, `Solution.lean` and
-`RestrictedAP/Frozen/` state the same ten theorems, that `RestrictedAP/Frozen/Definitions.lean`
-repeats the imports and the eighteen definitions of `Challenge.lean` byte for byte, and checks the
+`RestrictedAP/Frozen/` state the same thirteen theorems, that `RestrictedAP/Frozen/Definitions.lean`
+repeats the imports and the twenty-two definitions of `Challenge.lean` byte for byte, and checks the
 transitive axioms of the audited declarations.
 
 To inspect the axiom report of the compared theorems directly, compile a file containing
@@ -293,7 +345,8 @@ records which runs of that command were made and on which commit.
 ## Errata and deviations
 
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) records every place where the Lean
-statements and proofs differ from the paper: 0 errata and 13 deviations. The main ones:
+statements and proofs differ from the paper and its revision: 0 errata and 16 deviations (the errata
+of [PIT26] are not assessed). The main ones:
 
 - the paper's constants are called effective; the Lean statements assert only their existence;
 - the external inverse theorems of Theorem 1.2 and the two table rows are explicit hypotheses of
@@ -330,6 +383,11 @@ direction of Anastasios Fragkos, who approved every main statement and definitio
 form before any proof used it (the inverse theorems included). Statements were compared with their sources by
 independent reviewing agents, and every claimed result is checked by Lean; details are in
 [`formalization.yaml`](formalization.yaml).
+
+The `RestrictedKAP` modules (the revision of December 17, 2026 and [PIT26]) were written by AI
+agents (Claude, in Claude Code) under the direction of Michael Lacey, as a separate Lake project on
+top of this repository, and added here with their statements unchanged. Their three compared
+statements and the four definitions these use are proposed for Anastasios Fragkos's approval.
 
 The organization and verification workflow of this formalization come from the agent skills of
 LeanAutoformalizationSkills by Scott Armstrong:

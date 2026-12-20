@@ -18,12 +18,15 @@ name = "pfr"
 git = "https://github.com/teorth/pfr"
 rev = "33488bffbe72da5f8939701e89d1ccc0d6954ce6"
 
-# One library: the formalization of the paper (`RestrictedAP.*`) and the inverse theorems its
+# One library: the formalization of the paper (`RestrictedAP.*`), the inverse theorems its
 # unconditional theorems use (`RestrictedAPInverse.*`, developed as a separate project): Milicevic's
-# quasipolynomial U^k inverse theorem and the Gowers-Green-Manners-Tao U^3 inverse theorem over F_p.
+# quasipolynomial U^k inverse theorem and the Gowers-Green-Manners-Tao U^3 inverse theorem over F_p,
+# and the formalization of the December 17, 2026 revision with the polynomial U^s inverse theorem
+# of hexagon 2612.01742 (`RestrictedKAP.*`).
 [[lean_lib]]
 name = "RestrictedAP"
-globs = ["RestrictedAP", "RestrictedAP.+", "RestrictedAPInverse", "RestrictedAPInverse.+"]
+globs = ["RestrictedAP", "RestrictedAP.+", "RestrictedAPInverse", "RestrictedAPInverse.+",
+  "RestrictedKAP", "RestrictedKAP.+"]
 
 # Comparator Challenge (comparator.json): the statements of the main results with Mathlib imports
 # only; Solution.lean states the same theorems and proves them.

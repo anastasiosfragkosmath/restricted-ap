@@ -15,7 +15,11 @@ project:
     for step alphabets with fewer than k elements. The external inverse theorems (Milicevic's
     quasipolynomial U^k inverse theorem and the Gowers-Green-Manners-Tao U^3 inverse theorem over
     F_p) are proved in the RestrictedAPInverse modules of this repository, on which the
-    three unconditional theorems depend; the conditional versions remain unchanged.
+    three unconditional theorems depend; the conditional versions remain unchanged. The
+    RestrictedKAP modules formalize the revision of December 17, 2026, whose Theorem 1.2 gives
+    r_{p,k}(n) <= C (log log n)^{-1/(K-1)}, K = k(2^{k-1} + C_{p,k-1}), for 4 <= k <= p, and the
+    polynomial U^s inverse theorem over F_p for p > s - 1 of hexagon 2612.01742 (Theorem 1.1, with
+    its tensor estimate Theorem 1.3) on which it rests.
   authors:
     - "Anastasios Fragkos"
   responsible_maintainers:
@@ -54,6 +58,36 @@ sources:
       RestrictedAPInverse.Mil26.strFmult), together with the results of other papers its proof
       uses; RestrictedAP.restricted_kap_bound_quasipoly_unconditional uses it. The conditional
       Theorem 1.2 takes its conclusion as the explicit hypothesis hinv.
+    author_endorsement: "not-contacted"
+  - title: "Quantitative bounds for restricted k-term progressions (revision of December 17, 2026)"
+    authors:
+      - "Alex Burgin"
+      - "Anastasios Fragkos"
+      - "David Kruzel"
+      - "Michael Lacey"
+      - "Amelia Stokolosa"
+    type: "paper"
+    location: "Theorem 1.2 (thm:main), rows 4 <= k <= p; Corollary 6.5(a); Section 7"
+    relationship: "formalizes"
+    note: >-
+      Manuscript, revision of December 17, 2026; not included in this repository. Line numbers
+      refer to its LaTeX source (SHA-256
+      7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b). Formalized in the
+      RestrictedKAP modules (RestrictedKAP.main_bounds) and compared as
+      RestrictedAP.restricted_kap_bound_polynomial_unconditional.
+    author_endorsement: "participated"
+  - title: "Polynomial inverse theorems for the Gowers norms over prime fields of high characteristic"
+    id: "https://arxiv.org/abs/2612.01742v1"
+    type: "paper"
+    location: "Theorem 1.1 (main), Proposition 1.2, Theorem 1.3 (pencil), Theorem 1.4, Appendices A-B"
+    relationship: "formalizes"
+    note: >-
+      Version 1 (December 2026); the manuscript shows no author names. Formalized in the
+      RestrictedKAP modules of this repository; Theorem 1.1 and the Det_d part of Theorem 1.3 are
+      compared as RestrictedAP.polynomial_inverse_theorem and
+      RestrictedAP.common_physical_factors_det. Its induction starts from Corollary 1.2 of
+      Gowers-Green-Manners-Tao (RestrictedAPInverse.u3_inverse_odd). Possible errors in it have
+      not been independently verified.
     author_endorsement: "not-contacted"
   - title: "Marton's conjecture in abelian groups with bounded torsion"
     authors:
@@ -179,15 +213,19 @@ automation:
         as hypotheses, decided the questions of interpretation, and maintains the repository.
   notes: >-
     Agent-written proofs count only after Lean checking, an independent audit of their proof
-    assembly and a kernel replay. Challenge.lean contains ten statement-only placeholders (one
-    per compared theorem); Solution.lean and the library contain none, and no custom axiom.
+    assembly and a kernel replay. Challenge.lean contains thirteen statement-only placeholders (one
+    per compared theorem); Solution.lean and the library contain none, and no custom axiom. The RestrictedKAP
+    modules (the revision of December 17, 2026 and hexagon 2612.01742) were written by agents in
+    Claude Code under the direction of Michael Lacey, as a separate Lake project on top of this
+    repository, and added here with their statements unchanged; the three compared statements
+    they prove and the four definitions these use are proposed for the author's approval.
 
 status:
   scope: >-
-    Comparator is configured for the ten main results (the seven original theorems and the three
-    unconditional versions), stated in Challenge.lean with the definitions they use (Mathlib
+    Comparator is configured for the thirteen main results (the seven original theorems, the three
+    unconditional versions and the three results of the revision of December 17, 2026), stated in Challenge.lean with the definitions they use (Mathlib
     imports only) and proved in Solution.lean, which states them under the same names with the
-    same statements. The ten sorry placeholders of Challenge.lean are the Comparator holes; no
+    same statements. The thirteen sorry placeholders of Challenge.lean are the Comparator holes; no
     other Lean file of this repository contains sorry or a custom axiom outside comments. Three of
     the original results are conditional on external inverse theorems, which are explicit
     hypotheses; their unconditional versions use the RestrictedAPInverse modules of this
@@ -311,6 +349,21 @@ alignment:
       module: "Solution.lean"
       status: "proved"
       note: "Derived from the unconditional Theorem 1.2 bound; the Gowers–Milićević tower inverse theorem is not used."
+    - source: "Revision of December 17, 2026, Theorem 1.2, rows 4 <= k <= p"
+      lean: "RestrictedAP.restricted_kap_bound_polynomial_unconditional"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Exponent K = k(2^{k-1} + B) with B >= 0 the exponent of the polynomial inverse theorem of hexagon 2612.01742; depends on the RestrictedKAP modules."
+    - source: "hexagon 2612.01742, Theorem 1.1"
+      lean: "RestrictedAP.polynomial_inverse_theorem"
+      module: "Solution.lean"
+      status: "proved"
+      note: "Every s >= 3 and prime p > s - 1; by induction on s from RestrictedAPInverse.u3_inverse_odd."
+    - source: "hexagon 2612.01742, Theorem 1.3, part Det_d"
+      lean: "RestrictedAP.common_physical_factors_det"
+      module: "Solution.lean"
+      status: "proved"
+      note: "p >= 5, 2 <= d < p. The part Ran_d is proved as RestrictedKAP.PIT.CommonFactors.common_physical_factors_ran and is not compared."
 
 fidelity:
   divergences: >-
@@ -325,7 +378,8 @@ fidelity:
     B = B0 p^3, and the unconditional Theorem 1.2 asserts the existence of the exponent A.
     Definition 4.1 is encoded as a
     predicate on the direction vectors and the affine map. Every difference from the paper is
-    recorded in docs/ERRATA-AND-DEVIATIONS.md (no errata; thirteen deviations).
+    recorded in docs/ERRATA-AND-DEVIATIONS.md (no errata; sixteen deviations, three of them for
+    the revision of December 17, 2026 and hexagon 2612.01742, whose own errata are not assessed).
 
 acknowledgements: >-
   The project uses Lean, Mathlib, Comparator and NanoDa. The workflow (frozen, author-approved
