@@ -11,7 +11,7 @@ verbatim in [`Challenge.lean`](Challenge.lean) (the theorems also in
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md).
 
 The three results of the revision of December 17, 2026 (LaTeX source SHA-256
-`7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b`) and of arXiv 2612.01742v1
+`7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b`) and of hexagon 2612.01742v1
 ([PIT26]) are listed in [their own section](#the-revision-of-december-17-2026); their statements
 await the author's approval.
 

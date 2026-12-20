@@ -26,7 +26,7 @@ namespace RestrictedAP
 
 /-- **Theorem 1.2 of the revision of December 17, 2026, rows `4 ≤ k ≤ p`** (`thm:main`, lines
 111-131 of the revision). Let `p` be prime and `4 ≤ k ≤ p`. There are `B ≥ 0` (the exponent
-`C_{p,k-1}` of the polynomial `U^{k-1}` inverse theorem of arXiv 2612.01742, proved in this
+`C_{p,k-1}` of the polynomial `U^{k-1}` inverse theorem of hexagon 2612.01742, proved in this
 repository) and `C` with `r_{p,k}(n) ≤ C (log log n)^{-1/(K-1)}` for all sufficiently large `n`,
 where `K = k (2^{k-1} + B)`. -/
 theorem restricted_kap_bound_polynomial_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)

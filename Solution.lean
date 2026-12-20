@@ -182,7 +182,7 @@ theorem restricted_kap_bound_tower_unconditional (p : ℕ) [Fact p.Prime] (k : �
 
 /-- **Theorem 1.2 of the revision of December 17, 2026, rows `4 ≤ k ≤ p`** (`thm:main`, lines
 111-131 of the revision). Let `p` be prime and `4 ≤ k ≤ p`. There are `B ≥ 0` (the exponent
-`C_{p,k-1}` of the polynomial `U^{k-1}` inverse theorem of arXiv 2612.01742, proved in this
+`C_{p,k-1}` of the polynomial `U^{k-1}` inverse theorem of hexagon 2612.01742, proved in this
 repository) and `C` with `r_{p,k}(n) ≤ C (log log n)^{-1/(K-1)}` for all sufficiently large `n`,
 where `K = k (2^{k-1} + B)`. -/
 theorem restricted_kap_bound_polynomial_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)
@@ -192,7 +192,7 @@ theorem restricted_kap_bound_polynomial_unconditional (p : ℕ) [Fact p.Prime] (
         C * Real.log (Real.log (n : ℝ)) ^ (-(1 / ((k : ℝ) * (((2 ^ (k - 1) : ℕ) : ℝ) + B) - 1))) :=
   by exact RestrictedAP.Proof.restricted_kap_bound_polynomial_unconditional
 
-/-- **Polynomial inverse theorem** (arXiv 2612.01742, Theorem 1.1, lines 57-67 of its source).
+/-- **Polynomial inverse theorem** (hexagon 2612.01742, Theorem 1.1, lines 57-67 of its source).
 Let `s ≥ 3` and let `p > s - 1` be prime. There are `0 < c ≤ 1` and `C ≥ 0` such that, for every
 `n`, every `1`-bounded `f : 𝔽_pⁿ → ℂ` and every `0 < δ ≤ 1` with `‖f‖_{U^s} ≥ δ`, some classical
 polynomial `P` of total degree at most `s - 1` has `|𝔼ₓ f(x) e_p(-P(x))| ≥ c δ^C`. -/
@@ -205,7 +205,7 @@ theorem polynomial_inverse_theorem (s : ℕ) (hs : 3 ≤ s) (p : ℕ) [Fact p.Pr
             c * δ ^ C ≤ ‖𝔼 x, f x * ep p (-MvPolynomial.eval x P)‖ :=
   by exact RestrictedAP.Proof.polynomial_inverse_theorem
 
-/-- **Common physical factors, part `Det_d`** (arXiv 2612.01742, Theorem 1.3, lines 130-139 of
+/-- **Common physical factors, part `Det_d`** (hexagon 2612.01742, Theorem 1.3, lines 130-139 of
 its source). Let `p ≥ 5` be prime and `2 ≤ d < p`. There is `C > 0` such that for every additive
 map `T : Λ → W_{[d]}` into the `d`-linear forms on `∏ᵢ Gᵢ` (finite `𝔽_p`-spaces) there are at most
 `C 𝔼_a pr(T_a)` forms `φ_j`, each on a nonempty proper subset `J_j ⊊ [d]`, whose ideal contains

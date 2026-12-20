@@ -24,7 +24,7 @@ open scoped BigOperators
 
 namespace RestrictedAP
 
-/-- **Polynomial inverse theorem** (arXiv 2612.01742, Theorem 1.1, lines 57-67 of its source).
+/-- **Polynomial inverse theorem** (hexagon 2612.01742, Theorem 1.1, lines 57-67 of its source).
 Let `s ≥ 3` and let `p > s - 1` be prime. There are `0 < c ≤ 1` and `C ≥ 0` such that, for every
 `n`, every `1`-bounded `f : 𝔽_pⁿ → ℂ` and every `0 < δ ≤ 1` with `‖f‖_{U^s} ≥ δ`, some classical
 polynomial `P` of total degree at most `s - 1` has `|𝔼ₓ f(x) e_p(-P(x))| ≥ c δ^C`. -/

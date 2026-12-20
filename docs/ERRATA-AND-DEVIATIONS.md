@@ -24,7 +24,7 @@ unconditional versions `RestrictedAP.restricted_kap_bound_quasipoly_unconditiona
 |---|---|---|
 | *Quantitative bounds for restricted $`k`$-term progressions* | 0 | 13 |
 | the same, revision of December 17, 2026 | 0 | 1 |
-| arXiv 2612.01742 ([PIT26]), Theorems 1.1 and 1.3 | not assessed | 2 |
+| hexagon 2612.01742 ([PIT26]), Theorems 1.1 and 1.3 | not assessed | 2 |
 
 The three compared theorems of the revision (`RestrictedAP.restricted_kap_bound_polynomial_unconditional`,
 `RestrictedAP.polynomial_inverse_theorem`, `RestrictedAP.common_physical_factors_det`) also depend
@@ -173,7 +173,7 @@ None.
 ## The revision of December 17, 2026 and [PIT26]
 
 The revision of December 17, 2026 of the manuscript (LaTeX source SHA-256
-`7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b`) and arXiv 2612.01742v1 ([PIT26],
+`7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b`) and hexagon 2612.01742v1 ([PIT26],
 *Polynomial inverse theorems for the Gowers norms over prime fields of high characteristic*) are not
 included in this repository; line numbers refer to their LaTeX sources. As for the
 `RestrictedAPInverse` modules, departures of the `RestrictedKAP` proofs from the printed arguments

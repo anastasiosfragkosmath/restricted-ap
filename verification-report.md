@@ -18,7 +18,7 @@ python3 -B scripts/check_proof_policy.py
 The first command downloads Mathlib's prebuilt files. `lake build` compiles all 828 Lean files of
 this repository: the library `RestrictedAP` (the modules `RestrictedAP.*`, the inverse theorems
 `RestrictedAPInverse.*` on which the three unconditional theorems depend, and the modules
-`RestrictedKAP.*` of the revision of December 17, 2026 and of arXiv 2612.01742), `Challenge` and
+`RestrictedKAP.*` of the revision of December 17, 2026 and of hexagon 2612.01742), `Challenge` and
 `Solution`. Every declaration is
 checked by the Lean kernel when its module is compiled. The only `sorry` warnings are the
 thirteen intentional placeholders of `Challenge.lean`.

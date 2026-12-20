@@ -86,7 +86,7 @@ public import Mathlib.Topology.WithTopology
 public import Plausible.ArbitraryFueled
 
 /-!
-# Vocabulary for arXiv 2612.01742 ([PIT26])
+# Vocabulary for hexagon 2612.01742 ([PIT26])
 
 *Polynomial inverse theorems for the Gowers norms over prime fields of high characteristic*,
 research manuscript, December 2026 (`2612.01742v1.pdf` in the project folder).

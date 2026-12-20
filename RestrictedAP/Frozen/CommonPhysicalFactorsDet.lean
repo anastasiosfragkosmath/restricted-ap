@@ -24,7 +24,7 @@ open scoped BigOperators
 
 namespace RestrictedAP
 
-/-- **Common physical factors, part `Det_d`** (arXiv 2612.01742, Theorem 1.3, lines 130-139 of
+/-- **Common physical factors, part `Det_d`** (hexagon 2612.01742, Theorem 1.3, lines 130-139 of
 its source). Let `p ≥ 5` be prime and `2 ≤ d < p`. There is `C > 0` such that for every additive
 map `T : Λ → W_{[d]}` into the `d`-linear forms on `∏ᵢ Gᵢ` (finite `𝔽_p`-spaces) there are at most
 `C 𝔼_a pr(T_a)` forms `φ_j`, each on a nonempty proper subset `J_j ⊊ [d]`, whose ideal contains

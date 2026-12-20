@@ -8,7 +8,7 @@ whose SHA-256 is `567eda51ec60a06aa6e36e464204bfa9df055414f91417ebc43dc4e6443008
 
 The repository also formalizes the paper's revision of December 17, 2026, whose Theorem 1.2 improves
 the bounds for $`4 \le k \le p`$ to $`C(\log\log n)^{-c}`$, together with the result it now uses:
-the polynomial $`U^s`$ inverse theorem over $`\mathbb{F}_p`$ for $`p > s - 1`$ of arXiv 2612.01742
+the polynomial $`U^s`$ inverse theorem over $`\mathbb{F}_p`$ for $`p > s - 1`$ of hexagon 2612.01742
 ([PIT26]). See [The revision of December 17, 2026](#the-revision-of-december-17-2026).
 
 ## Main results
@@ -283,7 +283,7 @@ verified and are not listed in the [errata record](docs/ERRATA-AND-DEVIATIONS.md
 
 The directory [`RestrictedKAP/`](RestrictedKAP) formalizes the revision of December 17, 2026 of the
 paper (LaTeX source SHA-256 `7690e1bbb24fd81c44af51d2c882a1b0ec5a18c29a9d6b4dccb2a4616bd80d2b`; not
-included) and the polynomial inverse theorem of arXiv 2612.01742 ([PIT26], *Polynomial inverse
+included) and the polynomial inverse theorem of hexagon 2612.01742 ([PIT26], *Polynomial inverse
 theorems for the Gowers norms over prime fields of high characteristic*; not included). It proves
 Theorem 1.1 of [PIT26] by induction on $`s`$, from the $`U^3`$ inverse theorem
 `RestrictedAPInverse.u3_inverse_odd`, through its Proposition 1.2 and the tensor estimates of its

@@ -6,7 +6,7 @@ public import RestrictedKAP.PIT.DetProved1
 /-!
 # Proof of `RestrictedAP.common_physical_factors_det`
 
-Theorem 1.3 of arXiv 2612.01742, part `Det_d`: `RestrictedKAP.PIT.common_physical_factors_det`
+Theorem 1.3 of hexagon 2612.01742, part `Det_d`: `RestrictedKAP.PIT.common_physical_factors_det`
 (`RestrictedKAP/PIT/DetProved1.lean`). Its vocabulary (`RestrictedAPInverse.IsFormOn`,
 `RestrictedKAP.PIT.prank`, `RestrictedKAP.PIT.InIdealOf`) has the same definitions as the frozen
 `IsCoordForm`, `partitionRank` and `InFormIdeal`, so the statements agree by unfolding.

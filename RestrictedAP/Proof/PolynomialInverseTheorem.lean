@@ -6,7 +6,7 @@ public import RestrictedKAP.PIT.RanFinalProved
 /-!
 # Proof of `RestrictedAP.polynomial_inverse_theorem`
 
-Theorem 1.1 of arXiv 2612.01742: `RestrictedKAP.PIT.polynomial_inverse_theorem`
+Theorem 1.1 of hexagon 2612.01742: `RestrictedKAP.PIT.polynomial_inverse_theorem`
 (`RestrictedKAP/PIT/RanFinalProved.lean`), whose conclusion `RestrictedKAP.PIT.InverseHolds p s c C`
 unfolds to the frozen statement. It is proved by induction on `s` from the `U^3` inverse theorem of
 Gowers–Green–Manners–Tao (`RestrictedAPInverse.u3_inverse_odd`) and the induction step of [PIT26].
