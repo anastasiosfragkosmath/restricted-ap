@@ -5,14 +5,14 @@ This guard is not Comparator and not an independent kernel. It checks:
 
 1. every Lean file outside `.lake` and `.git` (library, Challenge, Solution), with comments and
    string literals masked, for placeholders and proof-bypass constructs; `Challenge.lean` may
-   contain exactly its ten intentional placeholders, each the whole body of one compared theorem;
-2. that `Solution.lean` states the ten compared theorems with exactly the statements of
+   contain exactly its thirteen inthirteentional placeholders, each the whole body of one compared theorem;
+2. that `Solution.lean` states the thirteen compared theorems with exactly the statements of
    `Challenge.lean` and proves each by its proof in `RestrictedAP/Proof/`, that the frozen
    theorems in `RestrictedAP/Frozen` have the same statements and proofs, and that
    `RestrictedAP/Frozen/Definitions.lean` has the imports of `Challenge.lean` and repeats its text
    from `@[expose] public noncomputable section` to the end of the last definition byte for byte,
-   and nothing else (so that the eighteen definitions elaborate to the same terms);
-3. that `comparator.json` names exactly the ten compared theorems and permits only `propext`,
+   and nothing else (so that the twenty-two definitions elaborate to the same terms);
+3. that `comparator.json` names exactly the thirteen compared theorems and permits only `propext`,
    `Classical.choice` and `Quot.sound`;
 4. unless `--source-only` is given: the transitive axioms of the audited declarations, by Lean's
    `#print axioms` on the built project (run `lake build` first).
@@ -49,6 +49,9 @@ CHALLENGE_THEOREMS = {
     "restricted_kap_bound_quasipoly_unconditional": "KAPBoundQuasipolyUnconditional.lean",
     "restricted_four_ap_bound_polynomial_unconditional": "FourAPBoundPolynomialUnconditional.lean",
     "restricted_kap_bound_tower_unconditional": "KAPBoundTowerUnconditional.lean",
+    "restricted_kap_bound_polynomial_unconditional": "KAPBoundPolynomialUnconditional.lean",
+    "polynomial_inverse_theorem": "PolynomialInverseTheorem.lean",
+    "common_physical_factors_det": "CommonPhysicalFactorsDet.lean",
 }
 COMPARED = tuple(NAMESPACE + "." + name for name in CHALLENGE_THEOREMS)
 # The definitions stated in Challenge.lean, in order. They are defined once more, with the same
@@ -58,7 +61,8 @@ CHALLENGE_DEFINITIONS = (
     "stepAlphabet", "IsRestrictedAPFree", "restrictedAPDensity", "ep", "gowersCubeAvg",
     "gowersNorm", "faceRestrict", "bernoulliMaskExpect", "faceGowersMass", "progressionAvg",
     "tauK", "qP", "thetaPK", "HasInverseBound", "IsCombDirections", "affineCombMap",
-    "partitionConst", "partitionThreshold",
+    "partitionConst", "partitionThreshold", "IsCoordForm", "PartitionRankAtMost", "partitionRank",
+    "InFormIdeal",
 )
 FROZEN_DEFINITIONS = FROZEN / "Definitions.lean"
 FROZEN_FILES = frozenset({FROZEN_DEFINITIONS.name, *CHALLENGE_THEOREMS.values()})
@@ -82,8 +86,8 @@ LIBRARY_AUDIT = COMPARED + tuple(
         "tower_density_bound_of_kappa_lt_one",
         "HasInverseBound.le_self",
     )
-)
-LIBRARY_IMPORTS = ("RestrictedAP",) + tuple(
+) + ("RestrictedKAP.main_bounds",)
+LIBRARY_IMPORTS = ("RestrictedAP", "RestrictedKAP") + tuple(
     "RestrictedAP.Frozen." + file.removesuffix(".lean") for file in CHALLENGE_THEOREMS.values())
 
 # Searched in sources whose comments and string literals are masked.
@@ -270,7 +274,7 @@ def definitions_section(source: str, where: str) -> tuple[list[str], str]:
 
 def validate_definitions_source(source: str) -> None:
     """RestrictedAP/Frozen/Definitions.lean: only module, Mathlib imports, the section commands and
-    the eighteen definitions, ending with `end RestrictedAP` right after the last definition."""
+    the twenty-two definitions, ending with `end RestrictedAP` right after the last definition."""
     where = "RestrictedAP/Frozen/Definitions.lean"
     masked = mask(source)
     for number, line in enumerate(masked.splitlines(), start=1):
@@ -367,7 +371,7 @@ def check_config() -> None:
     if (config.get("challenge_module") != "Challenge"
             or config.get("solution_module") != "Solution"
             or config.get("theorem_names") != list(COMPARED)):
-        raise ValueError("comparator.json must name Challenge, Solution and the ten compared theorems")
+        raise ValueError("comparator.json must name Challenge, Solution and the thirteen compared theorems")
 
 
 def check_sources() -> None:
@@ -385,10 +389,10 @@ def check_sources() -> None:
         raise ValueError("forbidden constructs:\n" + "\n".join(matches))
     check_statements()
     check_config()
-    print(f"PASS: source policy ({len(files)} Lean files, all modules; the ten placeholders of "
+    print(f"PASS: source policy ({len(files)} Lean files, all modules; the thirteen placeholders of "
           "Challenge.lean are the bodies of the compared theorems).")
-    print("PASS: Challenge, Solution and RestrictedAP/Frozen state the same ten theorems, and "
-          "RestrictedAP/Frozen/Definitions.lean repeats the imports and the eighteen definitions of "
+    print("PASS: Challenge, Solution and RestrictedAP/Frozen state the same thirteen theorems, and "
+          "RestrictedAP/Frozen/Definitions.lean repeats the imports and the twenty-two definitions of "
           "Challenge.lean byte for byte; comparator.json names exactly those theorems.")
 
 

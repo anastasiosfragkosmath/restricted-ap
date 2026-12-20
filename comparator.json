@@ -11,7 +11,10 @@
     "RestrictedAP.small_alphabet_obstruction",
     "RestrictedAP.restricted_kap_bound_quasipoly_unconditional",
     "RestrictedAP.restricted_four_ap_bound_polynomial_unconditional",
-    "RestrictedAP.restricted_kap_bound_tower_unconditional"
+    "RestrictedAP.restricted_kap_bound_tower_unconditional",
+    "RestrictedAP.restricted_kap_bound_polynomial_unconditional",
+    "RestrictedAP.polynomial_inverse_theorem",
+    "RestrictedAP.common_physical_factors_det"
   ],
   "permitted_axioms": [
     "propext",

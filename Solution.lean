@@ -17,11 +17,14 @@ public import RestrictedAP.Proof.SmallAlphabetObstruction
 public import RestrictedAP.Proof.KAPBoundQuasipolyUnconditional
 public import RestrictedAP.Proof.FourAPBoundPolynomialUnconditional
 public import RestrictedAP.Proof.KAPBoundTowerUnconditional
+public import RestrictedAP.Proof.KAPBoundPolynomialUnconditional
+public import RestrictedAP.Proof.PolynomialInverseTheorem
+public import RestrictedAP.Proof.CommonPhysicalFactorsDet
 
 /-!
 # Solution: the main results of *Quantitative bounds for restricted `k`-term progressions*
 
-The ten theorems of `Challenge.lean`, with the same names and statements (character for character the statements in
+The thirteen theorems of `Challenge.lean`, with the same names and statements (character for character the statements in
 `RestrictedAP/Frozen/*.lean`, checked by `scripts/check_proof_policy.py`), each proved by its proof in
 `RestrictedAP/Proof/`. All definitions are the frozen definitions of the same names.
 -/
@@ -176,5 +179,49 @@ theorem restricted_kap_bound_tower_unconditional (p : ℕ) [Fact p.Prime] (k : �
     ∃ C c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
       restrictedAPDensity p k n ≤ C * (Real.log^[h + 2] (n : ℝ)) ^ (-c) :=
   by exact RestrictedAP.Proof.restricted_kap_bound_tower_unconditional
+
+/-- **Theorem 1.2 of the revision of December 17, 2026, rows `4 ≤ k ≤ p`** (`thm:main`, lines
+111-131 of the revision). Let `p` be prime and `4 ≤ k ≤ p`. There are `B ≥ 0` (the exponent
+`C_{p,k-1}` of the polynomial `U^{k-1}` inverse theorem of arXiv 2612.01742, proved in this
+repository) and `C` with `r_{p,k}(n) ≤ C (log log n)^{-1/(K-1)}` for all sufficiently large `n`,
+where `K = k (2^{k-1} + B)`. -/
+theorem restricted_kap_bound_polynomial_unconditional (p : ℕ) [Fact p.Prime] (k : ℕ) (hk : 4 ≤ k)
+    (hkp : k ≤ p) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
+      restrictedAPDensity p k n ≤
+        C * Real.log (Real.log (n : ℝ)) ^ (-(1 / ((k : ℝ) * (((2 ^ (k - 1) : ℕ) : ℝ) + B) - 1))) :=
+  by exact RestrictedAP.Proof.restricted_kap_bound_polynomial_unconditional
+
+/-- **Polynomial inverse theorem** (arXiv 2612.01742, Theorem 1.1, lines 57-67 of its source).
+Let `s ≥ 3` and let `p > s - 1` be prime. There are `0 < c ≤ 1` and `C ≥ 0` such that, for every
+`n`, every `1`-bounded `f : 𝔽_pⁿ → ℂ` and every `0 < δ ≤ 1` with `‖f‖_{U^s} ≥ δ`, some classical
+polynomial `P` of total degree at most `s - 1` has `|𝔼ₓ f(x) e_p(-P(x))| ≥ c δ^C`. -/
+theorem polynomial_inverse_theorem (s : ℕ) (hs : 3 ≤ s) (p : ℕ) [Fact p.Prime]
+    (hps : s - 1 < p) :
+    ∃ c C : ℝ, 0 < c ∧ c ≤ 1 ∧ 0 ≤ C ∧
+      ∀ (n : ℕ) (f : (Fin n → ZMod p) → ℂ), (∀ x, ‖f x‖ ≤ 1) →
+        ∀ δ : ℝ, 0 < δ → δ ≤ 1 → δ ≤ gowersNorm s f →
+          ∃ P : MvPolynomial (Fin n) (ZMod p), P.totalDegree ≤ s - 1 ∧
+            c * δ ^ C ≤ ‖𝔼 x, f x * ep p (-MvPolynomial.eval x P)‖ :=
+  by exact RestrictedAP.Proof.polynomial_inverse_theorem
+
+/-- **Common physical factors, part `Det_d`** (arXiv 2612.01742, Theorem 1.3, lines 130-139 of
+its source). Let `p ≥ 5` be prime and `2 ≤ d < p`. There is `C > 0` such that for every additive
+map `T : Λ → W_{[d]}` into the `d`-linear forms on `∏ᵢ Gᵢ` (finite `𝔽_p`-spaces) there are at most
+`C 𝔼_a pr(T_a)` forms `φ_j`, each on a nonempty proper subset `J_j ⊊ [d]`, whose ideal contains
+every `T_a`. -/
+theorem common_physical_factors_det (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (d : ℕ) (hd : 2 ≤ d)
+    (hdp : d < p) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (G : Fin d → Type) [∀ i, AddCommGroup (G i)] [∀ i, Module (ZMod p) (G i)]
+        [∀ i, Fintype (G i)] (Λ : Type) [AddCommGroup Λ] [Module (ZMod p) Λ] [Fintype Λ]
+        (T : Λ → (∀ i, G i) → ZMod p),
+        (∀ a b x, T (a + b) x = T a x + T b x) →
+        (∀ a, IsCoordForm p Finset.univ (T a)) →
+        ∃ (m : ℕ) (J : Fin m → Finset (Fin d)) (φ : Fin m → (∀ i, G i) → ZMod p),
+          (m : ℝ) ≤ C * 𝔼 a : Λ, (partitionRank p (T a) : ℝ) ∧
+          (∀ j, (J j).Nonempty ∧ (J j)ᶜ.Nonempty ∧ IsCoordForm p (J j) (φ j)) ∧
+          ∀ a, InFormIdeal p J φ (T a) :=
+  by exact RestrictedAP.Proof.common_physical_factors_det
 
 end RestrictedAP
