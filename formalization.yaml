@@ -77,12 +77,11 @@ sources:
       RestrictedAP.restricted_kap_bound_polynomial_unconditional.
     author_endorsement: "participated"
   - title: "Polynomial inverse theorems for the Gowers norms over prime fields of high characteristic"
-    id: "https://arxiv.org/abs/2612.01742v1"
     type: "paper"
     location: "Theorem 1.1 (main), Proposition 1.2, Theorem 1.3 (pencil), Theorem 1.4, Appendices A-B"
     relationship: "formalizes"
     note: >-
-      Version 1 (December 2026); the manuscript shows no author names. Formalized in the
+      hexagon:2612.01742v1 (December 2026); the manuscript shows no author names. Formalized in the
       RestrictedKAP modules of this repository; Theorem 1.1 and the Det_d part of Theorem 1.3 are
       compared as RestrictedAP.polynomial_inverse_theorem and
       RestrictedAP.common_physical_factors_det. Its induction starts from Corollary 1.2 of
